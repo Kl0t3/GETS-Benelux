@@ -1,0 +1,1754 @@
+cargotable { PASS, MAIL, TOUR }
+railtypetable { ELRL, RAIL }
+grf { grfid: "BNL\01"; name: string(STR_NAME); desc: string(STR_DESC); url: string(STR_URL); version: 17; min_compatible_version: 3; }
+param[10] = 2; param[11] = 3;
+if (grf_current_status("SA\08\08") || grf_future_status("SA\08\08")) {
+  param[10] = param["SA\08\08", 1]; param[11] = param["SA\08\08", 0];
+}
+basecost { PR_BUILD_VEHICLE_TRAIN: param[10] - 5; PR_RUNNING_TRAIN_STEAM: param[11] - 5; PR_RUNNING_TRAIN_DIESEL: param[11] - 5; PR_RUNNING_TRAIN_ELECTRIC: param[11] - 5; }
+template t0_1x() {
+  [0,0,8,45,-3,-29]
+  [16,0,36,31,-20,-18]
+  [60,0,62,17,-31,-13]
+  [130,0,36,31,-14,-18]
+  [174,0,8,45,-3,-29]
+  [190,0,36,31,-20,-18]
+  [234,0,62,17,-31,-13]
+  [304,0,36,31,-14,-18]
+}
+template t1_1x() {
+  [0,0,8,45,-3,-30]
+  [16,0,36,31,-19,-18]
+  [60,0,62,17,-29,-13]
+  [130,0,36,31,-13,-17]
+  [174,0,8,45,-3,-28]
+  [190,0,36,31,-21,-17]
+  [234,0,62,17,-33,-13]
+  [304,0,36,31,-15,-18]
+}
+template t2_1x() {
+  [0,0,8,45,-3,-31]
+  [16,0,36,31,-18,-19]
+  [60,0,62,17,-27,-13]
+  [130,0,36,31,-12,-17]
+  [174,0,8,45,-3,-27]
+  [190,0,36,31,-22,-17]
+  [234,0,62,17,-35,-13]
+  [304,0,36,31,-16,-19]
+}
+template t3_1x() {
+  [0,0,8,45,-3,-32]
+  [16,0,36,31,-17,-19]
+  [60,0,62,17,-25,-13]
+  [130,0,36,31,-11,-16]
+  [174,0,8,45,-3,-26]
+  [190,0,36,31,-23,-16]
+  [234,0,62,17,-37,-13]
+  [304,0,36,31,-17,-19]
+}
+template t4_1x() {
+  [0,0,8,45,-3,-33]
+  [16,0,36,31,-16,-20]
+  [60,0,62,17,-23,-13]
+  [130,0,36,31,-10,-16]
+  [174,0,8,45,-3,-25]
+  [190,0,36,31,-24,-16]
+  [234,0,62,17,-39,-13]
+  [304,0,36,31,-18,-20]
+}
+template t5_1x() {
+  [0,0,8,45,-3,-34]
+  [16,0,36,31,-15,-20]
+  [60,0,62,17,-21,-13]
+  [130,0,36,31,-9,-15]
+  [174,0,8,45,-3,-24]
+  [190,0,36,31,-25,-15]
+  [234,0,62,17,-41,-13]
+  [304,0,36,31,-19,-20]
+}
+template t6_1x() {
+  [0,0,8,45,-3,-35]
+  [16,0,36,31,-14,-21]
+  [60,0,62,17,-19,-13]
+  [130,0,36,31,-8,-15]
+  [174,0,8,45,-3,-23]
+  [190,0,36,31,-26,-15]
+  [234,0,62,17,-43,-13]
+  [304,0,36,31,-20,-21]
+}
+template tr2_1x() {
+  [174,0,8,45,-3,-31]
+  [190,0,36,31,-18,-19]
+  [234,0,62,17,-27,-13]
+  [304,0,36,31,-12,-17]
+  [0,0,8,45,-3,-27]
+  [16,0,36,31,-22,-17]
+  [60,0,62,17,-35,-13]
+  [130,0,36,31,-16,-19]
+}
+template tr3_1x() {
+  [174,0,8,45,-3,-32]
+  [190,0,36,31,-17,-19]
+  [234,0,62,17,-25,-13]
+  [304,0,36,31,-11,-16]
+  [0,0,8,45,-3,-26]
+  [16,0,36,31,-23,-16]
+  [60,0,62,17,-37,-13]
+  [130,0,36,31,-17,-19]
+}
+template tr4_1x() {
+  [174,0,8,45,-3,-33]
+  [190,0,36,31,-16,-20]
+  [234,0,62,17,-23,-13]
+  [304,0,36,31,-10,-16]
+  [0,0,8,45,-3,-25]
+  [16,0,36,31,-24,-16]
+  [60,0,62,17,-39,-13]
+  [130,0,36,31,-18,-20]
+}
+template t0_2x() {
+  [0,0,16,90,-6,-58]
+  [32,0,72,62,-40,-36]
+  [120,0,124,34,-62,-26]
+  [260,0,72,62,-28,-36]
+  [348,0,16,90,-6,-58]
+  [380,0,72,62,-40,-36]
+  [468,0,124,34,-62,-26]
+  [608,0,72,62,-28,-36]
+}
+template t1_2x() {
+  [0,0,16,90,-6,-60]
+  [32,0,72,62,-38,-37]
+  [120,0,124,34,-58,-26]
+  [260,0,72,62,-26,-35]
+  [348,0,16,90,-6,-56]
+  [380,0,72,62,-42,-35]
+  [468,0,124,34,-66,-26]
+  [608,0,72,62,-30,-37]
+}
+template t2_2x() {
+  [0,0,16,90,-6,-62]
+  [32,0,72,62,-36,-38]
+  [120,0,124,34,-54,-26]
+  [260,0,72,62,-24,-34]
+  [348,0,16,90,-6,-54]
+  [380,0,72,62,-44,-34]
+  [468,0,124,34,-70,-26]
+  [608,0,72,62,-32,-38]
+}
+template t3_2x() {
+  [0,0,16,90,-6,-64]
+  [32,0,72,62,-34,-39]
+  [120,0,124,34,-50,-26]
+  [260,0,72,62,-22,-33]
+  [348,0,16,90,-6,-52]
+  [380,0,72,62,-46,-33]
+  [468,0,124,34,-74,-26]
+  [608,0,72,62,-34,-39]
+}
+template t4_2x() {
+  [0,0,16,90,-6,-66]
+  [32,0,72,62,-32,-40]
+  [120,0,124,34,-46,-26]
+  [260,0,72,62,-20,-32]
+  [348,0,16,90,-6,-50]
+  [380,0,72,62,-48,-32]
+  [468,0,124,34,-78,-26]
+  [608,0,72,62,-36,-40]
+}
+template t5_2x() {
+  [0,0,16,90,-6,-68]
+  [32,0,72,62,-30,-41]
+  [120,0,124,34,-42,-26]
+  [260,0,72,62,-18,-31]
+  [348,0,16,90,-6,-48]
+  [380,0,72,62,-50,-31]
+  [468,0,124,34,-82,-26]
+  [608,0,72,62,-38,-41]
+}
+template t6_2x() {
+  [0,0,16,90,-6,-70]
+  [32,0,72,62,-28,-42]
+  [120,0,124,34,-38,-26]
+  [260,0,72,62,-16,-30]
+  [348,0,16,90,-6,-46]
+  [380,0,72,62,-52,-30]
+  [468,0,124,34,-86,-26]
+  [608,0,72,62,-40,-42]
+}
+template tr2_2x() {
+  [348,0,16,90,-6,-62]
+  [380,0,72,62,-36,-38]
+  [468,0,124,34,-54,-26]
+  [608,0,72,62,-24,-34]
+  [0,0,16,90,-6,-54]
+  [32,0,72,62,-44,-34]
+  [120,0,124,34,-70,-26]
+  [260,0,72,62,-32,-38]
+}
+template tr3_2x() {
+  [348,0,16,90,-6,-64]
+  [380,0,72,62,-34,-39]
+  [468,0,124,34,-50,-26]
+  [608,0,72,62,-22,-33]
+  [0,0,16,90,-6,-52]
+  [32,0,72,62,-46,-33]
+  [120,0,124,34,-74,-26]
+  [260,0,72,62,-34,-39]
+}
+template tr4_2x() {
+  [348,0,16,90,-6,-66]
+  [380,0,72,62,-32,-40]
+  [468,0,124,34,-46,-26]
+  [608,0,72,62,-20,-32]
+  [0,0,16,90,-6,-50]
+  [32,0,72,62,-48,-32]
+  [120,0,124,34,-78,-26]
+  [260,0,72,62,-36,-40]
+}
+template t0_4x() {
+  [0,0,32,180,-12,-116]
+  [64,0,144,124,-80,-72]
+  [240,0,248,68,-124,-52]
+  [520,0,144,124,-56,-72]
+  [696,0,32,180,-12,-116]
+  [760,0,144,124,-80,-72]
+  [936,0,248,68,-124,-52]
+  [1216,0,144,124,-56,-72]
+}
+template t1_4x() {
+  [0,0,32,180,-12,-120]
+  [64,0,144,124,-76,-74]
+  [240,0,248,68,-116,-52]
+  [520,0,144,124,-52,-70]
+  [696,0,32,180,-12,-112]
+  [760,0,144,124,-84,-70]
+  [936,0,248,68,-132,-52]
+  [1216,0,144,124,-60,-74]
+}
+template t2_4x() {
+  [0,0,32,180,-12,-124]
+  [64,0,144,124,-72,-76]
+  [240,0,248,68,-108,-52]
+  [520,0,144,124,-48,-68]
+  [696,0,32,180,-12,-108]
+  [760,0,144,124,-88,-68]
+  [936,0,248,68,-140,-52]
+  [1216,0,144,124,-64,-76]
+}
+template t3_4x() {
+  [0,0,32,180,-12,-128]
+  [64,0,144,124,-68,-78]
+  [240,0,248,68,-100,-52]
+  [520,0,144,124,-44,-66]
+  [696,0,32,180,-12,-104]
+  [760,0,144,124,-92,-66]
+  [936,0,248,68,-148,-52]
+  [1216,0,144,124,-68,-78]
+}
+template t4_4x() {
+  [0,0,32,180,-12,-132]
+  [64,0,144,124,-64,-80]
+  [240,0,248,68,-92,-52]
+  [520,0,144,124,-40,-64]
+  [696,0,32,180,-12,-100]
+  [760,0,144,124,-96,-64]
+  [936,0,248,68,-156,-52]
+  [1216,0,144,124,-72,-80]
+}
+template t5_4x() {
+  [0,0,32,180,-12,-136]
+  [64,0,144,124,-60,-82]
+  [240,0,248,68,-84,-52]
+  [520,0,144,124,-36,-62]
+  [696,0,32,180,-12,-96]
+  [760,0,144,124,-100,-62]
+  [936,0,248,68,-164,-52]
+  [1216,0,144,124,-76,-82]
+}
+template t6_4x() {
+  [0,0,32,180,-12,-140]
+  [64,0,144,124,-56,-84]
+  [240,0,248,68,-76,-52]
+  [520,0,144,124,-32,-60]
+  [696,0,32,180,-12,-92]
+  [760,0,144,124,-104,-60]
+  [936,0,248,68,-172,-52]
+  [1216,0,144,124,-80,-84]
+}
+template tr2_4x() {
+  [696,0,32,180,-12,-124]
+  [760,0,144,124,-72,-76]
+  [936,0,248,68,-108,-52]
+  [1216,0,144,124,-48,-68]
+  [0,0,32,180,-12,-108]
+  [64,0,144,124,-88,-68]
+  [240,0,248,68,-140,-52]
+  [520,0,144,124,-64,-76]
+}
+template tr3_4x() {
+  [696,0,32,180,-12,-128]
+  [760,0,144,124,-68,-78]
+  [936,0,248,68,-100,-52]
+  [1216,0,144,124,-44,-66]
+  [0,0,32,180,-12,-104]
+  [64,0,144,124,-92,-66]
+  [240,0,248,68,-148,-52]
+  [520,0,144,124,-68,-78]
+}
+template tr4_4x() {
+  [696,0,32,180,-12,-132]
+  [760,0,144,124,-64,-80]
+  [936,0,248,68,-92,-52]
+  [1216,0,144,124,-40,-64]
+  [0,0,32,180,-12,-100]
+  [64,0,144,124,-96,-64]
+  [240,0,248,68,-156,-52]
+  [520,0,144,124,-72,-80]
+}
+spriteset(s_am08_kop_0, "gfx/am08_kop_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_am08_kop_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/am08_kop_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_am08_kop_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/am08_kop_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_am08_kop_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/am08_kop_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_am08_kop_1, "gfx/am08_kop_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_am08_kop_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/am08_kop_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_am08_kop_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/am08_kop_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_am08_kop_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/am08_kop_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_am08_kop { loaded: [s_am08_kop_0]; loading: [s_am08_kop_1]; }
+spriteset(s_am08_kopr_0, "gfx/am08_kop_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_am08_kopr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/am08_kop_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_am08_kopr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/am08_kop_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_am08_kopr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/am08_kop_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_am08_kopr_1, "gfx/am08_kop_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_am08_kopr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/am08_kop_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_am08_kopr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/am08_kop_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_am08_kopr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/am08_kop_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_am08_kopr { loaded: [s_am08_kopr_0]; loading: [s_am08_kopr_1]; }
+spriteset(s_am08_mid_0, "gfx/am08_mid_0_1x_8bpp.png") { t1_1x() }
+alternative_sprites(s_am08_mid_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/am08_mid_0_1x_32bpp.png") { t1_1x() }
+alternative_sprites(s_am08_mid_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/am08_mid_0_2x_32bpp.png") { t1_2x() }
+alternative_sprites(s_am08_mid_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/am08_mid_0_4x_32bpp.png") { t1_4x() }
+spriteset(s_am08_mid_1, "gfx/am08_mid_1_1x_8bpp.png") { t1_1x() }
+alternative_sprites(s_am08_mid_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/am08_mid_1_1x_32bpp.png") { t1_1x() }
+alternative_sprites(s_am08_mid_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/am08_mid_1_2x_32bpp.png") { t1_2x() }
+alternative_sprites(s_am08_mid_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/am08_mid_1_4x_32bpp.png") { t1_4x() }
+spritegroup g_am08_mid { loaded: [s_am08_mid_0]; loading: [s_am08_mid_1]; }
+spriteset(s_am35_kopr_0, "gfx/am35_kop_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_am35_kopr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/am35_kop_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_am35_kopr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/am35_kop_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_am35_kopr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/am35_kop_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_am35_kopr_1, "gfx/am35_kop_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_am35_kopr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/am35_kop_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_am35_kopr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/am35_kop_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_am35_kopr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/am35_kop_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_am35_kopr { loaded: [s_am35_kopr_0]; loading: [s_am35_kopr_1]; }
+spriteset(s_am35_mid_0, "gfx/am35_mid_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_am35_mid_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/am35_mid_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_am35_mid_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/am35_mid_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_am35_mid_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/am35_mid_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_am35_mid_1, "gfx/am35_mid_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_am35_mid_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/am35_mid_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_am35_mid_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/am35_mid_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_am35_mid_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/am35_mid_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_am35_mid { loaded: [s_am35_mid_0]; loading: [s_am35_mid_1]; }
+spriteset(s_am35_midr_0, "gfx/am35_mid_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_am35_midr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/am35_mid_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_am35_midr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/am35_mid_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_am35_midr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/am35_mid_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_am35_midr_1, "gfx/am35_mid_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_am35_midr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/am35_mid_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_am35_midr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/am35_mid_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_am35_midr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/am35_mid_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_am35_midr { loaded: [s_am35_midr_0]; loading: [s_am35_midr_1]; }
+spriteset(s_am35_pan_0, "gfx/am35_pan_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_am35_pan_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/am35_pan_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_am35_pan_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/am35_pan_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_am35_pan_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/am35_pan_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_am35_pan_1, "gfx/am35_pan_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_am35_pan_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/am35_pan_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_am35_pan_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/am35_pan_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_am35_pan_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/am35_pan_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_am35_pan { loaded: [s_am35_pan_0]; loading: [s_am35_pan_1]; }
+spriteset(s_cfl1800_0, "gfx/cfl1800_0_1x_8bpp.png") { t4_1x() }
+alternative_sprites(s_cfl1800_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/cfl1800_0_1x_32bpp.png") { t4_1x() }
+alternative_sprites(s_cfl1800_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/cfl1800_0_2x_32bpp.png") { t4_2x() }
+alternative_sprites(s_cfl1800_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/cfl1800_0_4x_32bpp.png") { t4_4x() }
+spriteset(s_cfl3600_0, "gfx/cfl3600_0_1x_8bpp.png") { t5_1x() }
+alternative_sprites(s_cfl3600_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/cfl3600_0_1x_32bpp.png") { t5_1x() }
+alternative_sprites(s_cfl3600_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/cfl3600_0_2x_32bpp.png") { t5_2x() }
+alternative_sprites(s_cfl3600_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/cfl3600_0_4x_32bpp.png") { t5_4x() }
+spriteset(s_cfl4000_0, "gfx/cfl4000_0_1x_8bpp.png") { t4_1x() }
+alternative_sprites(s_cfl4000_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/cfl4000_0_1x_32bpp.png") { t4_1x() }
+alternative_sprites(s_cfl4000_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/cfl4000_0_2x_32bpp.png") { t4_2x() }
+alternative_sprites(s_cfl4000_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/cfl4000_0_4x_32bpp.png") { t4_4x() }
+spriteset(s_cfl5500_0, "gfx/cfl5500_0_1x_8bpp.png") { t6_1x() }
+alternative_sprites(s_cfl5500_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/cfl5500_0_1x_32bpp.png") { t6_1x() }
+alternative_sprites(s_cfl5500_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/cfl5500_0_2x_32bpp.png") { t6_2x() }
+alternative_sprites(s_cfl5500_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/cfl5500_0_4x_32bpp.png") { t6_4x() }
+spriteset(s_cfl5500_1, "gfx/cfl5500_1_1x_8bpp.png") { t6_1x() }
+alternative_sprites(s_cfl5500_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/cfl5500_1_1x_32bpp.png") { t6_1x() }
+alternative_sprites(s_cfl5500_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/cfl5500_1_2x_32bpp.png") { t6_2x() }
+alternative_sprites(s_cfl5500_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/cfl5500_1_4x_32bpp.png") { t6_4x() }
+spriteset(s_cfl5500_2, "gfx/cfl5500_2_1x_8bpp.png") { t6_1x() }
+alternative_sprites(s_cfl5500_2, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/cfl5500_2_1x_32bpp.png") { t6_1x() }
+alternative_sprites(s_cfl5500_2, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/cfl5500_2_2x_32bpp.png") { t6_2x() }
+alternative_sprites(s_cfl5500_2, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/cfl5500_2_4x_32bpp.png") { t6_4x() }
+spriteset(s_cfl5500_3, "gfx/cfl5500_3_1x_8bpp.png") { t6_1x() }
+alternative_sprites(s_cfl5500_3, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/cfl5500_3_1x_32bpp.png") { t6_1x() }
+alternative_sprites(s_cfl5500_3, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/cfl5500_3_2x_32bpp.png") { t6_2x() }
+alternative_sprites(s_cfl5500_3, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/cfl5500_3_4x_32bpp.png") { t6_4x() }
+switch(FEAT_TRAINS, SELF, g_cfl5500, motion_counter % 4) { 0: s_cfl5500_0; 1: s_cfl5500_1; 2: s_cfl5500_2; s_cfl5500_3; }
+spriteset(s_de2_kop_0, "gfx/de2_kop_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_de2_kop_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/de2_kop_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_de2_kop_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/de2_kop_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_de2_kop_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/de2_kop_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_de2_kop_1, "gfx/de2_kop_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_de2_kop_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/de2_kop_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_de2_kop_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/de2_kop_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_de2_kop_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/de2_kop_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_de2_kop { loaded: [s_de2_kop_0]; loading: [s_de2_kop_1]; }
+spriteset(s_de2_kopr_0, "gfx/de2_kop_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_de2_kopr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/de2_kop_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_de2_kopr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/de2_kop_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_de2_kopr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/de2_kop_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_de2_kopr_1, "gfx/de2_kop_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_de2_kopr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/de2_kop_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_de2_kopr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/de2_kop_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_de2_kopr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/de2_kop_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_de2_kopr { loaded: [s_de2_kopr_0]; loading: [s_de2_kopr_1]; }
+spriteset(s_hld55_0, "gfx/hld55_0_1x_8bpp.png") { t4_1x() }
+alternative_sprites(s_hld55_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/hld55_0_1x_32bpp.png") { t4_1x() }
+alternative_sprites(s_hld55_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/hld55_0_2x_32bpp.png") { t4_2x() }
+alternative_sprites(s_hld55_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/hld55_0_4x_32bpp.png") { t4_4x() }
+spriteset(s_hld77_0, "gfx/hld77_0_1x_8bpp.png") { t6_1x() }
+alternative_sprites(s_hld77_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/hld77_0_1x_32bpp.png") { t6_1x() }
+alternative_sprites(s_hld77_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/hld77_0_2x_32bpp.png") { t6_2x() }
+alternative_sprites(s_hld77_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/hld77_0_4x_32bpp.png") { t6_4x() }
+spriteset(s_hle22_0, "gfx/hle22_0_1x_8bpp.png") { t5_1x() }
+alternative_sprites(s_hle22_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/hle22_0_1x_32bpp.png") { t5_1x() }
+alternative_sprites(s_hle22_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/hle22_0_2x_32bpp.png") { t5_2x() }
+alternative_sprites(s_hle22_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/hle22_0_4x_32bpp.png") { t5_4x() }
+spriteset(s_hle28_0, "gfx/hle28_0_1x_8bpp.png") { t4_1x() }
+alternative_sprites(s_hle28_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/hle28_0_1x_32bpp.png") { t4_1x() }
+alternative_sprites(s_hle28_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/hle28_0_2x_32bpp.png") { t4_2x() }
+alternative_sprites(s_hle28_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/hle28_0_4x_32bpp.png") { t4_4x() }
+spriteset(s_icm_kop_0, "gfx/icm_kop_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_icm_kop_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icm_kop_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_icm_kop_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icm_kop_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_icm_kop_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icm_kop_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_icm_kop_1, "gfx/icm_kop_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_icm_kop_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icm_kop_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_icm_kop_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icm_kop_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_icm_kop_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icm_kop_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_icm_kop { loaded: [s_icm_kop_0]; loading: [s_icm_kop_1]; }
+spriteset(s_icm_kopr_0, "gfx/icm_kop_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_icm_kopr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icm_kop_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_icm_kopr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icm_kop_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_icm_kopr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icm_kop_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_icm_kopr_1, "gfx/icm_kop_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_icm_kopr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icm_kop_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_icm_kopr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icm_kop_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_icm_kopr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icm_kop_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_icm_kopr { loaded: [s_icm_kopr_0]; loading: [s_icm_kopr_1]; }
+spriteset(s_icm_midr_0, "gfx/icm_mid_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_icm_midr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icm_mid_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_icm_midr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icm_mid_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_icm_midr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icm_mid_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_icm_midr_1, "gfx/icm_mid_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_icm_midr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icm_mid_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_icm_midr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icm_mid_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_icm_midr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icm_mid_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_icm_midr { loaded: [s_icm_midr_0]; loading: [s_icm_midr_1]; }
+spriteset(s_icm_pan_0, "gfx/icm_pan_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_icm_pan_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icm_pan_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_icm_pan_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icm_pan_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_icm_pan_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icm_pan_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_icm_pan_1, "gfx/icm_pan_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_icm_pan_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icm_pan_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_icm_pan_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icm_pan_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_icm_pan_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icm_pan_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_icm_pan { loaded: [s_icm_pan_0]; loading: [s_icm_pan_1]; }
+spriteset(s_icmm_kop_0, "gfx/icmm_kop_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_icmm_kop_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icmm_kop_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_icmm_kop_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icmm_kop_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_icmm_kop_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icmm_kop_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_icmm_kop_1, "gfx/icmm_kop_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_icmm_kop_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icmm_kop_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_icmm_kop_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icmm_kop_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_icmm_kop_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icmm_kop_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_icmm_kop { loaded: [s_icmm_kop_0]; loading: [s_icmm_kop_1]; }
+spriteset(s_icmm_kopr_0, "gfx/icmm_kop_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_icmm_kopr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icmm_kop_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_icmm_kopr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icmm_kop_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_icmm_kopr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icmm_kop_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_icmm_kopr_1, "gfx/icmm_kop_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_icmm_kopr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icmm_kop_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_icmm_kopr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icmm_kop_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_icmm_kopr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icmm_kop_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_icmm_kopr { loaded: [s_icmm_kopr_0]; loading: [s_icmm_kopr_1]; }
+spriteset(s_icmm_midr_0, "gfx/icmm_mid_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_icmm_midr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icmm_mid_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_icmm_midr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icmm_mid_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_icmm_midr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icmm_mid_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_icmm_midr_1, "gfx/icmm_mid_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_icmm_midr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icmm_mid_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_icmm_midr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icmm_mid_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_icmm_midr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icmm_mid_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_icmm_midr { loaded: [s_icmm_midr_0]; loading: [s_icmm_midr_1]; }
+spriteset(s_icmm_pan_0, "gfx/icmm_pan_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_icmm_pan_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icmm_pan_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_icmm_pan_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icmm_pan_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_icmm_pan_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icmm_pan_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_icmm_pan_1, "gfx/icmm_pan_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_icmm_pan_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icmm_pan_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_icmm_pan_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icmm_pan_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_icmm_pan_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icmm_pan_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_icmm_pan { loaded: [s_icmm_pan_0]; loading: [s_icmm_pan_1]; }
+spriteset(s_icn2_kop_0, "gfx/icn2_kop_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_icn2_kop_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_kop_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_icn2_kop_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_kop_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_icn2_kop_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_kop_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_icn2_kop_1, "gfx/icn2_kop_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_icn2_kop_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_kop_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_icn2_kop_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_kop_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_icn2_kop_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_kop_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_icn2_kop { loaded: [s_icn2_kop_0]; loading: [s_icn2_kop_1]; }
+spriteset(s_icn2_kopr_0, "gfx/icn2_kop_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_icn2_kopr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_kop_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_icn2_kopr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_kop_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_icn2_kopr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_kop_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_icn2_kopr_1, "gfx/icn2_kop_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_icn2_kopr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_kop_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_icn2_kopr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_kop_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_icn2_kopr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_kop_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_icn2_kopr { loaded: [s_icn2_kopr_0]; loading: [s_icn2_kopr_1]; }
+spriteset(s_icn2_mid_0, "gfx/icn2_mid_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_icn2_mid_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_mid_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_icn2_mid_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_mid_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_icn2_mid_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_mid_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_icn2_mid_1, "gfx/icn2_mid_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_icn2_mid_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_mid_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_icn2_mid_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_mid_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_icn2_mid_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_mid_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_icn2_mid { loaded: [s_icn2_mid_0]; loading: [s_icn2_mid_1]; }
+spriteset(s_icn2_midr_0, "gfx/icn2_mid_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_icn2_midr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_mid_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_icn2_midr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_mid_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_icn2_midr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_mid_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_icn2_midr_1, "gfx/icn2_mid_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_icn2_midr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_mid_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_icn2_midr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_mid_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_icn2_midr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_mid_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_icn2_midr { loaded: [s_icn2_midr_0]; loading: [s_icn2_midr_1]; }
+spriteset(s_icng_kop_0, "gfx/icng_kop_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_icng_kop_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_kop_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_icng_kop_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_kop_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_icng_kop_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_kop_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_icng_kop_1, "gfx/icng_kop_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_icng_kop_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_kop_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_icng_kop_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_kop_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_icng_kop_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_kop_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_icng_kop { loaded: [s_icng_kop_0]; loading: [s_icng_kop_1]; }
+spriteset(s_icng_kopr_0, "gfx/icng_kop_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_icng_kopr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_kop_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_icng_kopr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_kop_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_icng_kopr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_kop_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_icng_kopr_1, "gfx/icng_kop_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_icng_kopr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_kop_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_icng_kopr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_kop_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_icng_kopr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_kop_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_icng_kopr { loaded: [s_icng_kopr_0]; loading: [s_icng_kopr_1]; }
+spriteset(s_icng_mid_0, "gfx/icng_mid_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_icng_mid_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_mid_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_icng_mid_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_mid_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_icng_mid_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_mid_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_icng_mid_1, "gfx/icng_mid_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_icng_mid_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_mid_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_icng_mid_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_mid_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_icng_mid_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_mid_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_icng_mid { loaded: [s_icng_mid_0]; loading: [s_icng_mid_1]; }
+spriteset(s_icng_midr_0, "gfx/icng_mid_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_icng_midr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_mid_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_icng_midr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_mid_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_icng_midr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_mid_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_icng_midr_1, "gfx/icng_mid_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_icng_midr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_mid_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_icng_midr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_mid_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_icng_midr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_mid_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_icng_midr { loaded: [s_icng_midr_0]; loading: [s_icng_midr_1]; }
+spriteset(s_kiss_kop_0, "gfx/kiss_kop_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_kiss_kop_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/kiss_kop_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_kiss_kop_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/kiss_kop_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_kiss_kop_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/kiss_kop_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_kiss_kop_1, "gfx/kiss_kop_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_kiss_kop_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/kiss_kop_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_kiss_kop_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/kiss_kop_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_kiss_kop_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/kiss_kop_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_kiss_kop { loaded: [s_kiss_kop_0]; loading: [s_kiss_kop_1]; }
+spriteset(s_kiss_kopr_0, "gfx/kiss_kop_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_kiss_kopr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/kiss_kop_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_kiss_kopr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/kiss_kop_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_kiss_kopr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/kiss_kop_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_kiss_kopr_1, "gfx/kiss_kop_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_kiss_kopr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/kiss_kop_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_kiss_kopr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/kiss_kop_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_kiss_kopr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/kiss_kop_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_kiss_kopr { loaded: [s_kiss_kopr_0]; loading: [s_kiss_kopr_1]; }
+spriteset(s_kiss_pan_0, "gfx/kiss_pan_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_kiss_pan_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/kiss_pan_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_kiss_pan_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/kiss_pan_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_kiss_pan_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/kiss_pan_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_kiss_pan_1, "gfx/kiss_pan_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_kiss_pan_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/kiss_pan_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_kiss_pan_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/kiss_pan_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_kiss_pan_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/kiss_pan_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_kiss_pan { loaded: [s_kiss_pan_0]; loading: [s_kiss_pan_1]; }
+spriteset(s_mat24_kopr_0, "gfx/mat24_kop_0_1x_8bpp.png") { tr4_1x() }
+alternative_sprites(s_mat24_kopr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat24_kop_0_1x_32bpp.png") { tr4_1x() }
+alternative_sprites(s_mat24_kopr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat24_kop_0_2x_32bpp.png") { tr4_2x() }
+alternative_sprites(s_mat24_kopr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat24_kop_0_4x_32bpp.png") { tr4_4x() }
+spriteset(s_mat24_kopr_1, "gfx/mat24_kop_1_1x_8bpp.png") { tr4_1x() }
+alternative_sprites(s_mat24_kopr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat24_kop_1_1x_32bpp.png") { tr4_1x() }
+alternative_sprites(s_mat24_kopr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat24_kop_1_2x_32bpp.png") { tr4_2x() }
+alternative_sprites(s_mat24_kopr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat24_kop_1_4x_32bpp.png") { tr4_4x() }
+spritegroup g_mat24_kopr { loaded: [s_mat24_kopr_0]; loading: [s_mat24_kopr_1]; }
+spriteset(s_mat24_mid_0, "gfx/mat24_mid_0_1x_8bpp.png") { t4_1x() }
+alternative_sprites(s_mat24_mid_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat24_mid_0_1x_32bpp.png") { t4_1x() }
+alternative_sprites(s_mat24_mid_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat24_mid_0_2x_32bpp.png") { t4_2x() }
+alternative_sprites(s_mat24_mid_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat24_mid_0_4x_32bpp.png") { t4_4x() }
+spriteset(s_mat24_mid_1, "gfx/mat24_mid_1_1x_8bpp.png") { t4_1x() }
+alternative_sprites(s_mat24_mid_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat24_mid_1_1x_32bpp.png") { t4_1x() }
+alternative_sprites(s_mat24_mid_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat24_mid_1_2x_32bpp.png") { t4_2x() }
+alternative_sprites(s_mat24_mid_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat24_mid_1_4x_32bpp.png") { t4_4x() }
+spritegroup g_mat24_mid { loaded: [s_mat24_mid_0]; loading: [s_mat24_mid_1]; }
+spriteset(s_mat24_pan_0, "gfx/mat24_pan_0_1x_8bpp.png") { t4_1x() }
+alternative_sprites(s_mat24_pan_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat24_pan_0_1x_32bpp.png") { t4_1x() }
+alternative_sprites(s_mat24_pan_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat24_pan_0_2x_32bpp.png") { t4_2x() }
+alternative_sprites(s_mat24_pan_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat24_pan_0_4x_32bpp.png") { t4_4x() }
+spriteset(s_mat24_pan_1, "gfx/mat24_pan_1_1x_8bpp.png") { t4_1x() }
+alternative_sprites(s_mat24_pan_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat24_pan_1_1x_32bpp.png") { t4_1x() }
+alternative_sprites(s_mat24_pan_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat24_pan_1_2x_32bpp.png") { t4_2x() }
+alternative_sprites(s_mat24_pan_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat24_pan_1_4x_32bpp.png") { t4_4x() }
+spritegroup g_mat24_pan { loaded: [s_mat24_pan_0]; loading: [s_mat24_pan_1]; }
+spriteset(s_mat34_kop_0, "gfx/mat34_kop_0_1x_8bpp.png") { t3_1x() }
+alternative_sprites(s_mat34_kop_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat34_kop_0_1x_32bpp.png") { t3_1x() }
+alternative_sprites(s_mat34_kop_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat34_kop_0_2x_32bpp.png") { t3_2x() }
+alternative_sprites(s_mat34_kop_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat34_kop_0_4x_32bpp.png") { t3_4x() }
+spriteset(s_mat34_kop_1, "gfx/mat34_kop_1_1x_8bpp.png") { t3_1x() }
+alternative_sprites(s_mat34_kop_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat34_kop_1_1x_32bpp.png") { t3_1x() }
+alternative_sprites(s_mat34_kop_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat34_kop_1_2x_32bpp.png") { t3_2x() }
+alternative_sprites(s_mat34_kop_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat34_kop_1_4x_32bpp.png") { t3_4x() }
+spritegroup g_mat34_kop { loaded: [s_mat34_kop_0]; loading: [s_mat34_kop_1]; }
+spriteset(s_mat34_kopr_0, "gfx/mat34_kop_0_1x_8bpp.png") { tr3_1x() }
+alternative_sprites(s_mat34_kopr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat34_kop_0_1x_32bpp.png") { tr3_1x() }
+alternative_sprites(s_mat34_kopr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat34_kop_0_2x_32bpp.png") { tr3_2x() }
+alternative_sprites(s_mat34_kopr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat34_kop_0_4x_32bpp.png") { tr3_4x() }
+spriteset(s_mat34_kopr_1, "gfx/mat34_kop_1_1x_8bpp.png") { tr3_1x() }
+alternative_sprites(s_mat34_kopr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat34_kop_1_1x_32bpp.png") { tr3_1x() }
+alternative_sprites(s_mat34_kopr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat34_kop_1_2x_32bpp.png") { tr3_2x() }
+alternative_sprites(s_mat34_kopr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat34_kop_1_4x_32bpp.png") { tr3_4x() }
+spritegroup g_mat34_kopr { loaded: [s_mat34_kopr_0]; loading: [s_mat34_kopr_1]; }
+spriteset(s_mat34_mid_0, "gfx/mat34_mid_0_1x_8bpp.png") { t3_1x() }
+alternative_sprites(s_mat34_mid_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat34_mid_0_1x_32bpp.png") { t3_1x() }
+alternative_sprites(s_mat34_mid_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat34_mid_0_2x_32bpp.png") { t3_2x() }
+alternative_sprites(s_mat34_mid_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat34_mid_0_4x_32bpp.png") { t3_4x() }
+spriteset(s_mat34_mid_1, "gfx/mat34_mid_1_1x_8bpp.png") { t3_1x() }
+alternative_sprites(s_mat34_mid_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat34_mid_1_1x_32bpp.png") { t3_1x() }
+alternative_sprites(s_mat34_mid_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat34_mid_1_2x_32bpp.png") { t3_2x() }
+alternative_sprites(s_mat34_mid_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat34_mid_1_4x_32bpp.png") { t3_4x() }
+spritegroup g_mat34_mid { loaded: [s_mat34_mid_0]; loading: [s_mat34_mid_1]; }
+spriteset(s_mat36_kop_0, "gfx/mat36_kop_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_mat36_kop_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat36_kop_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_mat36_kop_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat36_kop_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_mat36_kop_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat36_kop_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_mat36_kop_1, "gfx/mat36_kop_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_mat36_kop_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat36_kop_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_mat36_kop_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat36_kop_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_mat36_kop_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat36_kop_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_mat36_kop { loaded: [s_mat36_kop_0]; loading: [s_mat36_kop_1]; }
+spriteset(s_mat36_kopr_0, "gfx/mat36_kop_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_mat36_kopr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat36_kop_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_mat36_kopr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat36_kop_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_mat36_kopr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat36_kop_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_mat36_kopr_1, "gfx/mat36_kop_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_mat36_kopr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat36_kop_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_mat36_kopr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat36_kop_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_mat36_kopr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat36_kop_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_mat36_kopr { loaded: [s_mat36_kopr_0]; loading: [s_mat36_kopr_1]; }
+spriteset(s_mat36_pan_0, "gfx/mat36_pan_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_mat36_pan_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat36_pan_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_mat36_pan_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat36_pan_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_mat36_pan_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat36_pan_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_mat36_pan_1, "gfx/mat36_pan_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_mat36_pan_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat36_pan_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_mat36_pan_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat36_pan_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_mat36_pan_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat36_pan_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_mat36_pan { loaded: [s_mat36_pan_0]; loading: [s_mat36_pan_1]; }
+spriteset(s_mat54_kop_0, "gfx/mat54_kop_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_mat54_kop_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat54_kop_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_mat54_kop_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat54_kop_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_mat54_kop_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat54_kop_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_mat54_kop_1, "gfx/mat54_kop_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_mat54_kop_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat54_kop_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_mat54_kop_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat54_kop_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_mat54_kop_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat54_kop_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_mat54_kop { loaded: [s_mat54_kop_0]; loading: [s_mat54_kop_1]; }
+spriteset(s_mat54_kopr_0, "gfx/mat54_kop_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_mat54_kopr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat54_kop_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_mat54_kopr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat54_kop_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_mat54_kopr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat54_kop_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_mat54_kopr_1, "gfx/mat54_kop_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_mat54_kopr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat54_kop_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_mat54_kopr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat54_kop_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_mat54_kopr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat54_kop_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_mat54_kopr { loaded: [s_mat54_kopr_0]; loading: [s_mat54_kopr_1]; }
+spriteset(s_mat54_midr_0, "gfx/mat54_mid_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_mat54_midr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat54_mid_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_mat54_midr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat54_mid_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_mat54_midr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat54_mid_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_mat54_midr_1, "gfx/mat54_mid_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_mat54_midr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat54_mid_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_mat54_midr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat54_mid_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_mat54_midr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat54_mid_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_mat54_midr { loaded: [s_mat54_midr_0]; loading: [s_mat54_midr_1]; }
+spriteset(s_mat54_pan_0, "gfx/mat54_pan_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_mat54_pan_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat54_pan_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_mat54_pan_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat54_pan_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_mat54_pan_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat54_pan_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_mat54_pan_1, "gfx/mat54_pan_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_mat54_pan_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat54_pan_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_mat54_pan_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat54_pan_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_mat54_pan_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat54_pan_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_mat54_pan { loaded: [s_mat54_pan_0]; loading: [s_mat54_pan_1]; }
+spriteset(s_mat64_kop_0, "gfx/mat64_kop_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_mat64_kop_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat64_kop_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_mat64_kop_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat64_kop_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_mat64_kop_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat64_kop_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_mat64_kop_1, "gfx/mat64_kop_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_mat64_kop_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat64_kop_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_mat64_kop_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat64_kop_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_mat64_kop_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat64_kop_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_mat64_kop { loaded: [s_mat64_kop_0]; loading: [s_mat64_kop_1]; }
+spriteset(s_mat64_kopr_0, "gfx/mat64_kop_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_mat64_kopr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat64_kop_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_mat64_kopr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat64_kop_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_mat64_kopr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat64_kop_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_mat64_kopr_1, "gfx/mat64_kop_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_mat64_kopr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat64_kop_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_mat64_kopr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat64_kop_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_mat64_kopr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat64_kop_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_mat64_kopr { loaded: [s_mat64_kopr_0]; loading: [s_mat64_kopr_1]; }
+spriteset(s_mat64_midr_0, "gfx/mat64_mid_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_mat64_midr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat64_mid_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_mat64_midr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat64_mid_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_mat64_midr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat64_mid_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_mat64_midr_1, "gfx/mat64_mid_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_mat64_midr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat64_mid_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_mat64_midr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat64_mid_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_mat64_midr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat64_mid_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_mat64_midr { loaded: [s_mat64_midr_0]; loading: [s_mat64_midr_1]; }
+spriteset(s_mat64_mpa_0, "gfx/mat64_mpa_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_mat64_mpa_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat64_mpa_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_mat64_mpa_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat64_mpa_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_mat64_mpa_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat64_mpa_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_mat64_mpa_1, "gfx/mat64_mpa_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_mat64_mpa_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat64_mpa_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_mat64_mpa_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat64_mpa_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_mat64_mpa_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat64_mpa_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_mat64_mpa { loaded: [s_mat64_mpa_0]; loading: [s_mat64_mpa_1]; }
+spriteset(s_mat64_pan_0, "gfx/mat64_pan_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_mat64_pan_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat64_pan_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_mat64_pan_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat64_pan_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_mat64_pan_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat64_pan_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_mat64_pan_1, "gfx/mat64_pan_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_mat64_pan_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat64_pan_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_mat64_pan_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat64_pan_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_mat64_pan_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat64_pan_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_mat64_pan { loaded: [s_mat64_pan_0]; loading: [s_mat64_pan_1]; }
+spriteset(s_mat6g_kop_0, "gfx/mat6g_kop_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_mat6g_kop_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat6g_kop_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_mat6g_kop_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat6g_kop_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_mat6g_kop_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat6g_kop_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_mat6g_kop_1, "gfx/mat6g_kop_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_mat6g_kop_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat6g_kop_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_mat6g_kop_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat6g_kop_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_mat6g_kop_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat6g_kop_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_mat6g_kop { loaded: [s_mat6g_kop_0]; loading: [s_mat6g_kop_1]; }
+spriteset(s_mat6g_kopr_0, "gfx/mat6g_kop_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_mat6g_kopr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat6g_kop_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_mat6g_kopr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat6g_kop_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_mat6g_kopr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat6g_kop_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_mat6g_kopr_1, "gfx/mat6g_kop_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_mat6g_kopr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat6g_kop_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_mat6g_kopr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat6g_kop_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_mat6g_kopr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat6g_kop_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_mat6g_kopr { loaded: [s_mat6g_kopr_0]; loading: [s_mat6g_kopr_1]; }
+spriteset(s_mat6g_midr_0, "gfx/mat6g_mid_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_mat6g_midr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat6g_mid_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_mat6g_midr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat6g_mid_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_mat6g_midr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat6g_mid_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_mat6g_midr_1, "gfx/mat6g_mid_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_mat6g_midr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat6g_mid_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_mat6g_midr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat6g_mid_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_mat6g_midr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat6g_mid_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_mat6g_midr { loaded: [s_mat6g_midr_0]; loading: [s_mat6g_midr_1]; }
+spriteset(s_mat6g_mpa_0, "gfx/mat6g_mpa_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_mat6g_mpa_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat6g_mpa_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_mat6g_mpa_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat6g_mpa_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_mat6g_mpa_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat6g_mpa_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_mat6g_mpa_1, "gfx/mat6g_mpa_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_mat6g_mpa_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat6g_mpa_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_mat6g_mpa_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat6g_mpa_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_mat6g_mpa_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat6g_mpa_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_mat6g_mpa { loaded: [s_mat6g_mpa_0]; loading: [s_mat6g_mpa_1]; }
+spriteset(s_mat6g_pan_0, "gfx/mat6g_pan_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_mat6g_pan_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat6g_pan_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_mat6g_pan_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat6g_pan_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_mat6g_pan_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat6g_pan_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_mat6g_pan_1, "gfx/mat6g_pan_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_mat6g_pan_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mat6g_pan_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_mat6g_pan_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/mat6g_pan_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_mat6g_pan_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mat6g_pan_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_mat6g_pan { loaded: [s_mat6g_pan_0]; loading: [s_mat6g_pan_1]; }
+spriteset(s_nm12_0, "gfx/nm12_0_1x_8bpp.png") { t0_1x() }
+alternative_sprites(s_nm12_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/nm12_0_1x_32bpp.png") { t0_1x() }
+alternative_sprites(s_nm12_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/nm12_0_2x_32bpp.png") { t0_2x() }
+alternative_sprites(s_nm12_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/nm12_0_4x_32bpp.png") { t0_4x() }
+spriteset(s_nm12_1, "gfx/nm12_1_1x_8bpp.png") { t0_1x() }
+alternative_sprites(s_nm12_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/nm12_1_1x_32bpp.png") { t0_1x() }
+alternative_sprites(s_nm12_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/nm12_1_2x_32bpp.png") { t0_2x() }
+alternative_sprites(s_nm12_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/nm12_1_4x_32bpp.png") { t0_4x() }
+spriteset(s_nm12_2, "gfx/nm12_2_1x_8bpp.png") { t0_1x() }
+alternative_sprites(s_nm12_2, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/nm12_2_1x_32bpp.png") { t0_1x() }
+alternative_sprites(s_nm12_2, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/nm12_2_2x_32bpp.png") { t0_2x() }
+alternative_sprites(s_nm12_2, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/nm12_2_4x_32bpp.png") { t0_4x() }
+spriteset(s_nm12_3, "gfx/nm12_3_1x_8bpp.png") { t0_1x() }
+alternative_sprites(s_nm12_3, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/nm12_3_1x_32bpp.png") { t0_1x() }
+alternative_sprites(s_nm12_3, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/nm12_3_2x_32bpp.png") { t0_2x() }
+alternative_sprites(s_nm12_3, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/nm12_3_4x_32bpp.png") { t0_4x() }
+switch(FEAT_TRAINS, SELF, g_nm12, motion_counter % 4) { 0: s_nm12_0; 1: s_nm12_1; 2: s_nm12_2; s_nm12_3; }
+spriteset(s_ns1200_0, "gfx/ns1200_0_1x_8bpp.png") { t5_1x() }
+alternative_sprites(s_ns1200_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/ns1200_0_1x_32bpp.png") { t5_1x() }
+alternative_sprites(s_ns1200_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/ns1200_0_2x_32bpp.png") { t5_2x() }
+alternative_sprites(s_ns1200_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/ns1200_0_4x_32bpp.png") { t5_4x() }
+spriteset(s_ns1600_0, "gfx/ns1600_0_1x_8bpp.png") { t5_1x() }
+alternative_sprites(s_ns1600_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/ns1600_0_1x_32bpp.png") { t5_1x() }
+alternative_sprites(s_ns1600_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/ns1600_0_2x_32bpp.png") { t5_2x() }
+alternative_sprites(s_ns1600_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/ns1600_0_4x_32bpp.png") { t5_4x() }
+spriteset(s_ns2200_0, "gfx/ns2200_0_1x_8bpp.png") { t5_1x() }
+alternative_sprites(s_ns2200_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/ns2200_0_1x_32bpp.png") { t5_1x() }
+alternative_sprites(s_ns2200_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/ns2200_0_2x_32bpp.png") { t5_2x() }
+alternative_sprites(s_ns2200_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/ns2200_0_4x_32bpp.png") { t5_4x() }
+spriteset(s_ns3700_0, "gfx/ns3700_0_1x_8bpp.png") { t0_1x() }
+alternative_sprites(s_ns3700_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/ns3700_0_1x_32bpp.png") { t0_1x() }
+alternative_sprites(s_ns3700_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/ns3700_0_2x_32bpp.png") { t0_2x() }
+alternative_sprites(s_ns3700_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/ns3700_0_4x_32bpp.png") { t0_4x() }
+spriteset(s_ns3700_1, "gfx/ns3700_1_1x_8bpp.png") { t0_1x() }
+alternative_sprites(s_ns3700_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/ns3700_1_1x_32bpp.png") { t0_1x() }
+alternative_sprites(s_ns3700_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/ns3700_1_2x_32bpp.png") { t0_2x() }
+alternative_sprites(s_ns3700_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/ns3700_1_4x_32bpp.png") { t0_4x() }
+spriteset(s_ns3700_2, "gfx/ns3700_2_1x_8bpp.png") { t0_1x() }
+alternative_sprites(s_ns3700_2, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/ns3700_2_1x_32bpp.png") { t0_1x() }
+alternative_sprites(s_ns3700_2, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/ns3700_2_2x_32bpp.png") { t0_2x() }
+alternative_sprites(s_ns3700_2, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/ns3700_2_4x_32bpp.png") { t0_4x() }
+spriteset(s_ns3700_3, "gfx/ns3700_3_1x_8bpp.png") { t0_1x() }
+alternative_sprites(s_ns3700_3, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/ns3700_3_1x_32bpp.png") { t0_1x() }
+alternative_sprites(s_ns3700_3, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/ns3700_3_2x_32bpp.png") { t0_2x() }
+alternative_sprites(s_ns3700_3, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/ns3700_3_4x_32bpp.png") { t0_4x() }
+switch(FEAT_TRAINS, SELF, g_ns3700, motion_counter % 4) { 0: s_ns3700_0; 1: s_ns3700_1; 2: s_ns3700_2; s_ns3700_3; }
+spriteset(s_ns6300_0, "gfx/ns6300_0_1x_8bpp.png") { t6_1x() }
+alternative_sprites(s_ns6300_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/ns6300_0_1x_32bpp.png") { t6_1x() }
+alternative_sprites(s_ns6300_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/ns6300_0_2x_32bpp.png") { t6_2x() }
+alternative_sprites(s_ns6300_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/ns6300_0_4x_32bpp.png") { t6_4x() }
+spriteset(s_ns6300_1, "gfx/ns6300_1_1x_8bpp.png") { t6_1x() }
+alternative_sprites(s_ns6300_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/ns6300_1_1x_32bpp.png") { t6_1x() }
+alternative_sprites(s_ns6300_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/ns6300_1_2x_32bpp.png") { t6_2x() }
+alternative_sprites(s_ns6300_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/ns6300_1_4x_32bpp.png") { t6_4x() }
+spriteset(s_ns6300_2, "gfx/ns6300_2_1x_8bpp.png") { t6_1x() }
+alternative_sprites(s_ns6300_2, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/ns6300_2_1x_32bpp.png") { t6_1x() }
+alternative_sprites(s_ns6300_2, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/ns6300_2_2x_32bpp.png") { t6_2x() }
+alternative_sprites(s_ns6300_2, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/ns6300_2_4x_32bpp.png") { t6_4x() }
+spriteset(s_ns6300_3, "gfx/ns6300_3_1x_8bpp.png") { t6_1x() }
+alternative_sprites(s_ns6300_3, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/ns6300_3_1x_32bpp.png") { t6_1x() }
+alternative_sprites(s_ns6300_3, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/ns6300_3_2x_32bpp.png") { t6_2x() }
+alternative_sprites(s_ns6300_3, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/ns6300_3_4x_32bpp.png") { t6_4x() }
+switch(FEAT_TRAINS, SELF, g_ns6300, motion_counter % 4) { 0: s_ns6300_0; 1: s_ns6300_1; 2: s_ns6300_2; s_ns6300_3; }
+spriteset(s_ns6400_0, "gfx/ns6400_0_1x_8bpp.png") { t5_1x() }
+alternative_sprites(s_ns6400_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/ns6400_0_1x_32bpp.png") { t5_1x() }
+alternative_sprites(s_ns6400_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/ns6400_0_2x_32bpp.png") { t5_2x() }
+alternative_sprites(s_ns6400_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/ns6400_0_4x_32bpp.png") { t5_4x() }
+spriteset(s_sng_kop_0, "gfx/sng_kop_0_1x_8bpp.png") { t4_1x() }
+alternative_sprites(s_sng_kop_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/sng_kop_0_1x_32bpp.png") { t4_1x() }
+alternative_sprites(s_sng_kop_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/sng_kop_0_2x_32bpp.png") { t4_2x() }
+alternative_sprites(s_sng_kop_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/sng_kop_0_4x_32bpp.png") { t4_4x() }
+spriteset(s_sng_kop_1, "gfx/sng_kop_1_1x_8bpp.png") { t4_1x() }
+alternative_sprites(s_sng_kop_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/sng_kop_1_1x_32bpp.png") { t4_1x() }
+alternative_sprites(s_sng_kop_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/sng_kop_1_2x_32bpp.png") { t4_2x() }
+alternative_sprites(s_sng_kop_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/sng_kop_1_4x_32bpp.png") { t4_4x() }
+spritegroup g_sng_kop { loaded: [s_sng_kop_0]; loading: [s_sng_kop_1]; }
+spriteset(s_sng_kopr_0, "gfx/sng_kop_0_1x_8bpp.png") { tr4_1x() }
+alternative_sprites(s_sng_kopr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/sng_kop_0_1x_32bpp.png") { tr4_1x() }
+alternative_sprites(s_sng_kopr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/sng_kop_0_2x_32bpp.png") { tr4_2x() }
+alternative_sprites(s_sng_kopr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/sng_kop_0_4x_32bpp.png") { tr4_4x() }
+spriteset(s_sng_kopr_1, "gfx/sng_kop_1_1x_8bpp.png") { tr4_1x() }
+alternative_sprites(s_sng_kopr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/sng_kop_1_1x_32bpp.png") { tr4_1x() }
+alternative_sprites(s_sng_kopr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/sng_kop_1_2x_32bpp.png") { tr4_2x() }
+alternative_sprites(s_sng_kopr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/sng_kop_1_4x_32bpp.png") { tr4_4x() }
+spritegroup g_sng_kopr { loaded: [s_sng_kopr_0]; loading: [s_sng_kopr_1]; }
+spriteset(s_sng_mid_0, "gfx/sng_mid_0_1x_8bpp.png") { t4_1x() }
+alternative_sprites(s_sng_mid_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/sng_mid_0_1x_32bpp.png") { t4_1x() }
+alternative_sprites(s_sng_mid_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/sng_mid_0_2x_32bpp.png") { t4_2x() }
+alternative_sprites(s_sng_mid_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/sng_mid_0_4x_32bpp.png") { t4_4x() }
+spriteset(s_sng_mid_1, "gfx/sng_mid_1_1x_8bpp.png") { t4_1x() }
+alternative_sprites(s_sng_mid_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/sng_mid_1_1x_32bpp.png") { t4_1x() }
+alternative_sprites(s_sng_mid_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/sng_mid_1_2x_32bpp.png") { t4_2x() }
+alternative_sprites(s_sng_mid_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/sng_mid_1_4x_32bpp.png") { t4_4x() }
+spritegroup g_sng_mid { loaded: [s_sng_mid_0]; loading: [s_sng_mid_1]; }
+spriteset(s_sng_midr_0, "gfx/sng_mid_0_1x_8bpp.png") { tr4_1x() }
+alternative_sprites(s_sng_midr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/sng_mid_0_1x_32bpp.png") { tr4_1x() }
+alternative_sprites(s_sng_midr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/sng_mid_0_2x_32bpp.png") { tr4_2x() }
+alternative_sprites(s_sng_midr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/sng_mid_0_4x_32bpp.png") { tr4_4x() }
+spriteset(s_sng_midr_1, "gfx/sng_mid_1_1x_8bpp.png") { tr4_1x() }
+alternative_sprites(s_sng_midr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/sng_mid_1_1x_32bpp.png") { tr4_1x() }
+alternative_sprites(s_sng_midr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/sng_mid_1_2x_32bpp.png") { tr4_2x() }
+alternative_sprites(s_sng_midr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/sng_mid_1_4x_32bpp.png") { tr4_4x() }
+spritegroup g_sng_midr { loaded: [s_sng_midr_0]; loading: [s_sng_midr_1]; }
+spriteset(s_t3700_0, "gfx/t3700_0_1x_8bpp.png") { t4_1x() }
+alternative_sprites(s_t3700_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/t3700_0_1x_32bpp.png") { t4_1x() }
+alternative_sprites(s_t3700_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/t3700_0_2x_32bpp.png") { t4_2x() }
+alternative_sprites(s_t3700_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/t3700_0_4x_32bpp.png") { t4_4x() }
+spriteset(s_t64_0, "gfx/t64_0_1x_8bpp.png") { t0_1x() }
+alternative_sprites(s_t64_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/t64_0_1x_32bpp.png") { t0_1x() }
+alternative_sprites(s_t64_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/t64_0_2x_32bpp.png") { t0_2x() }
+alternative_sprites(s_t64_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/t64_0_4x_32bpp.png") { t0_4x() }
+spriteset(s_t64_1, "gfx/t64_1_1x_8bpp.png") { t0_1x() }
+alternative_sprites(s_t64_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/t64_1_1x_32bpp.png") { t0_1x() }
+alternative_sprites(s_t64_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/t64_1_2x_32bpp.png") { t0_2x() }
+alternative_sprites(s_t64_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/t64_1_4x_32bpp.png") { t0_4x() }
+spriteset(s_t64_2, "gfx/t64_2_1x_8bpp.png") { t0_1x() }
+alternative_sprites(s_t64_2, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/t64_2_1x_32bpp.png") { t0_1x() }
+alternative_sprites(s_t64_2, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/t64_2_2x_32bpp.png") { t0_2x() }
+alternative_sprites(s_t64_2, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/t64_2_4x_32bpp.png") { t0_4x() }
+spriteset(s_t64_3, "gfx/t64_3_1x_8bpp.png") { t0_1x() }
+alternative_sprites(s_t64_3, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/t64_3_1x_32bpp.png") { t0_1x() }
+alternative_sprites(s_t64_3, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/t64_3_2x_32bpp.png") { t0_2x() }
+alternative_sprites(s_t64_3, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/t64_3_4x_32bpp.png") { t0_4x() }
+switch(FEAT_TRAINS, SELF, g_t64, motion_counter % 4) { 0: s_t64_0; 1: s_t64_1; 2: s_t64_2; s_t64_3; }
+spriteset(s_t64p_0, "gfx/t64p_0_1x_8bpp.png") { t0_1x() }
+alternative_sprites(s_t64p_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/t64p_0_1x_32bpp.png") { t0_1x() }
+alternative_sprites(s_t64p_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/t64p_0_2x_32bpp.png") { t0_2x() }
+alternative_sprites(s_t64p_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/t64p_0_4x_32bpp.png") { t0_4x() }
+spriteset(s_t64p_1, "gfx/t64p_1_1x_8bpp.png") { t0_1x() }
+alternative_sprites(s_t64p_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/t64p_1_1x_32bpp.png") { t0_1x() }
+alternative_sprites(s_t64p_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/t64p_1_2x_32bpp.png") { t0_2x() }
+alternative_sprites(s_t64p_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/t64p_1_4x_32bpp.png") { t0_4x() }
+spriteset(s_t64p_2, "gfx/t64p_2_1x_8bpp.png") { t0_1x() }
+alternative_sprites(s_t64p_2, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/t64p_2_1x_32bpp.png") { t0_1x() }
+alternative_sprites(s_t64p_2, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/t64p_2_2x_32bpp.png") { t0_2x() }
+alternative_sprites(s_t64p_2, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/t64p_2_4x_32bpp.png") { t0_4x() }
+spriteset(s_t64p_3, "gfx/t64p_3_1x_8bpp.png") { t0_1x() }
+alternative_sprites(s_t64p_3, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/t64p_3_1x_32bpp.png") { t0_1x() }
+alternative_sprites(s_t64p_3, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/t64p_3_2x_32bpp.png") { t0_2x() }
+alternative_sprites(s_t64p_3, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/t64p_3_4x_32bpp.png") { t0_4x() }
+switch(FEAT_TRAINS, SELF, g_t64p, motion_counter % 4) { 0: s_t64p_0; 1: s_t64p_1; 2: s_t64p_2; s_t64p_3; }
+spriteset(s_t81_0, "gfx/t81_0_1x_8bpp.png") { t1_1x() }
+alternative_sprites(s_t81_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/t81_0_1x_32bpp.png") { t1_1x() }
+alternative_sprites(s_t81_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/t81_0_2x_32bpp.png") { t1_2x() }
+alternative_sprites(s_t81_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/t81_0_4x_32bpp.png") { t1_4x() }
+spriteset(s_t81_1, "gfx/t81_1_1x_8bpp.png") { t1_1x() }
+alternative_sprites(s_t81_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/t81_1_1x_32bpp.png") { t1_1x() }
+alternative_sprites(s_t81_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/t81_1_2x_32bpp.png") { t1_2x() }
+alternative_sprites(s_t81_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/t81_1_4x_32bpp.png") { t1_4x() }
+spriteset(s_t81_2, "gfx/t81_2_1x_8bpp.png") { t1_1x() }
+alternative_sprites(s_t81_2, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/t81_2_1x_32bpp.png") { t1_1x() }
+alternative_sprites(s_t81_2, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/t81_2_2x_32bpp.png") { t1_2x() }
+alternative_sprites(s_t81_2, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/t81_2_4x_32bpp.png") { t1_4x() }
+spriteset(s_t81_3, "gfx/t81_3_1x_8bpp.png") { t1_1x() }
+alternative_sprites(s_t81_3, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/t81_3_1x_32bpp.png") { t1_1x() }
+alternative_sprites(s_t81_3, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/t81_3_2x_32bpp.png") { t1_2x() }
+alternative_sprites(s_t81_3, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/t81_3_4x_32bpp.png") { t1_4x() }
+switch(FEAT_TRAINS, SELF, g_t81, motion_counter % 4) { 0: s_t81_0; 1: s_t81_1; 2: s_t81_2; s_t81_3; }
+spriteset(s_t81p_0, "gfx/t81p_0_1x_8bpp.png") { t1_1x() }
+alternative_sprites(s_t81p_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/t81p_0_1x_32bpp.png") { t1_1x() }
+alternative_sprites(s_t81p_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/t81p_0_2x_32bpp.png") { t1_2x() }
+alternative_sprites(s_t81p_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/t81p_0_4x_32bpp.png") { t1_4x() }
+spriteset(s_t81p_1, "gfx/t81p_1_1x_8bpp.png") { t1_1x() }
+alternative_sprites(s_t81p_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/t81p_1_1x_32bpp.png") { t1_1x() }
+alternative_sprites(s_t81p_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/t81p_1_2x_32bpp.png") { t1_2x() }
+alternative_sprites(s_t81p_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/t81p_1_4x_32bpp.png") { t1_4x() }
+spriteset(s_t81p_2, "gfx/t81p_2_1x_8bpp.png") { t1_1x() }
+alternative_sprites(s_t81p_2, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/t81p_2_1x_32bpp.png") { t1_1x() }
+alternative_sprites(s_t81p_2, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/t81p_2_2x_32bpp.png") { t1_2x() }
+alternative_sprites(s_t81p_2, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/t81p_2_4x_32bpp.png") { t1_4x() }
+spriteset(s_t81p_3, "gfx/t81p_3_1x_8bpp.png") { t1_1x() }
+alternative_sprites(s_t81p_3, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/t81p_3_1x_32bpp.png") { t1_1x() }
+alternative_sprites(s_t81p_3, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/t81p_3_2x_32bpp.png") { t1_2x() }
+alternative_sprites(s_t81p_3, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/t81p_3_4x_32bpp.png") { t1_4x() }
+switch(FEAT_TRAINS, SELF, g_t81p, motion_counter % 4) { 0: s_t81p_0; 1: s_t81p_1; 2: s_t81p_2; s_t81p_3; }
+spriteset(s_tt12_0, "gfx/tt12_0_1x_8bpp.png") { t3_1x() }
+alternative_sprites(s_tt12_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/tt12_0_1x_32bpp.png") { t3_1x() }
+alternative_sprites(s_tt12_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/tt12_0_2x_32bpp.png") { t3_2x() }
+alternative_sprites(s_tt12_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/tt12_0_4x_32bpp.png") { t3_4x() }
+spriteset(s_tt5500_0, "gfx/tt5500_0_1x_8bpp.png") { t3_1x() }
+alternative_sprites(s_tt5500_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/tt5500_0_1x_32bpp.png") { t3_1x() }
+alternative_sprites(s_tt5500_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/tt5500_0_2x_32bpp.png") { t3_2x() }
+alternative_sprites(s_tt5500_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/tt5500_0_4x_32bpp.png") { t3_4x() }
+spriteset(s_tt64_0, "gfx/tt64_0_1x_8bpp.png") { t3_1x() }
+alternative_sprites(s_tt64_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/tt64_0_1x_32bpp.png") { t3_1x() }
+alternative_sprites(s_tt64_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/tt64_0_2x_32bpp.png") { t3_2x() }
+alternative_sprites(s_tt64_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/tt64_0_4x_32bpp.png") { t3_4x() }
+spriteset(s_tt64p_0, "gfx/tt64p_0_1x_8bpp.png") { t3_1x() }
+alternative_sprites(s_tt64p_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/tt64p_0_1x_32bpp.png") { t3_1x() }
+alternative_sprites(s_tt64p_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/tt64p_0_2x_32bpp.png") { t3_2x() }
+alternative_sprites(s_tt64p_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/tt64p_0_4x_32bpp.png") { t3_4x() }
+spriteset(s_tt81_0, "gfx/tt81_0_1x_8bpp.png") { t4_1x() }
+alternative_sprites(s_tt81_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/tt81_0_1x_32bpp.png") { t4_1x() }
+alternative_sprites(s_tt81_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/tt81_0_2x_32bpp.png") { t4_2x() }
+alternative_sprites(s_tt81_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/tt81_0_4x_32bpp.png") { t4_4x() }
+spriteset(s_tt81p_0, "gfx/tt81p_0_1x_8bpp.png") { t4_1x() }
+alternative_sprites(s_tt81p_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/tt81p_0_1x_32bpp.png") { t4_1x() }
+alternative_sprites(s_tt81p_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/tt81p_0_2x_32bpp.png") { t4_2x() }
+alternative_sprites(s_tt81p_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/tt81p_0_4x_32bpp.png") { t4_4x() }
+spriteset(s_virm_kop_0, "gfx/virm_kop_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_virm_kop_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/virm_kop_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_virm_kop_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/virm_kop_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_virm_kop_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/virm_kop_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_virm_kop_1, "gfx/virm_kop_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_virm_kop_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/virm_kop_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_virm_kop_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/virm_kop_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_virm_kop_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/virm_kop_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_virm_kop { loaded: [s_virm_kop_0]; loading: [s_virm_kop_1]; }
+spriteset(s_virm_kopr_0, "gfx/virm_kop_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_virm_kopr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/virm_kop_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_virm_kopr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/virm_kop_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_virm_kopr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/virm_kop_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_virm_kopr_1, "gfx/virm_kop_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_virm_kopr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/virm_kop_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_virm_kopr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/virm_kop_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_virm_kopr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/virm_kop_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_virm_kopr { loaded: [s_virm_kopr_0]; loading: [s_virm_kopr_1]; }
+spriteset(s_virm_mid_0, "gfx/virm_mid_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_virm_mid_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/virm_mid_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_virm_mid_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/virm_mid_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_virm_mid_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/virm_mid_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_virm_mid_1, "gfx/virm_mid_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_virm_mid_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/virm_mid_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_virm_mid_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/virm_mid_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_virm_mid_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/virm_mid_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_virm_mid { loaded: [s_virm_mid_0]; loading: [s_virm_mid_1]; }
+spriteset(s_virm_midr_0, "gfx/virm_mid_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_virm_midr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/virm_mid_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_virm_midr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/virm_mid_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_virm_midr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/virm_mid_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_virm_midr_1, "gfx/virm_mid_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_virm_midr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/virm_mid_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_virm_midr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/virm_mid_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_virm_midr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/virm_mid_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_virm_midr { loaded: [s_virm_midr_0]; loading: [s_virm_midr_1]; }
+spriteset(s_virm_pan_0, "gfx/virm_pan_0_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_virm_pan_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/virm_pan_0_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_virm_pan_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/virm_pan_0_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_virm_pan_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/virm_pan_0_4x_32bpp.png") { t2_4x() }
+spriteset(s_virm_pan_1, "gfx/virm_pan_1_1x_8bpp.png") { t2_1x() }
+alternative_sprites(s_virm_pan_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/virm_pan_1_1x_32bpp.png") { t2_1x() }
+alternative_sprites(s_virm_pan_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/virm_pan_1_2x_32bpp.png") { t2_2x() }
+alternative_sprites(s_virm_pan_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/virm_pan_1_4x_32bpp.png") { t2_4x() }
+spritegroup g_virm_pan { loaded: [s_virm_pan_0]; loading: [s_virm_pan_1]; }
+spriteset(s_virm_panr_0, "gfx/virm_pan_0_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_virm_panr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/virm_pan_0_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_virm_panr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/virm_pan_0_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_virm_panr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/virm_pan_0_4x_32bpp.png") { tr2_4x() }
+spriteset(s_virm_panr_1, "gfx/virm_pan_1_1x_8bpp.png") { tr2_1x() }
+alternative_sprites(s_virm_panr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/virm_pan_1_1x_32bpp.png") { tr2_1x() }
+alternative_sprites(s_virm_panr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/virm_pan_1_2x_32bpp.png") { tr2_2x() }
+alternative_sprites(s_virm_panr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/virm_pan_1_4x_32bpp.png") { tr2_4x() }
+spritegroup g_virm_panr { loaded: [s_virm_panr_0]; loading: [s_virm_panr_1]; }
+spriteset(s_leeg, "gfx/leeg.png") { [1,1,1,1,0,0] }
+spriteset(koop_virm4, "gfx/koop_virm4_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_virm4, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_virm4_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_virm4, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_virm4_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_virm4, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_virm4_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_virm4, extra_callback_info1) { 1..11: return virm4; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_virm4, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; 6: return 4; 7: return 6; 8: return 4; 9: return 4; 10: return 6; 11: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_virm4, position_in_articulated_veh) { 4: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_virm4, position_in_articulated_veh) { 1: g_virm_kop; 4: g_virm_pan; 7: g_virm_midr; 10: g_virm_kopr; s_leeg; }
+item(FEAT_TRAINS, virm4, 1000) {
+  property { name: string(STR_VIRM4); climates_available: ALL_CLIMATES; introduction_date: date(1994,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 160 km/h; power: 2135 hp; weight: 236 ton; tractive_effort_coefficient: 0.156;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 33; loading_speed: 15;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_virm4; length: len_virm4; visual_effect_and_powered: ve_virm4; cost_factor: return 603; running_cost_factor: return 2355; purchase: koop_virm4; default: gfx_virm4; }
+}
+spriteset(koop_virm6, "gfx/koop_virm6_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_virm6, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_virm6_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_virm6, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_virm6_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_virm6, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_virm6_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_virm6, extra_callback_info1) { 1..17: return virm6; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_virm6, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; 6: return 4; 7: return 6; 8: return 4; 9: return 4; 10: return 6; 11: return 4; 12: return 4; 13: return 6; 14: return 4; 15: return 4; 16: return 6; 17: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_virm6, position_in_articulated_veh) { 4: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_virm6, position_in_articulated_veh) { 1: g_virm_kop; 4: g_virm_pan; 7: g_virm_mid; 10: g_virm_panr; 13: g_virm_midr; 16: g_virm_kopr; s_leeg; }
+item(FEAT_TRAINS, virm6, 1001) {
+  property { name: string(STR_VIRM6); climates_available: ALL_CLIMATES; introduction_date: date(1996,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 160 km/h; power: 3202 hp; weight: 349 ton; tractive_effort_coefficient: 0.109;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 32; loading_speed: 15;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); variant_group: virm4; }
+  graphics { articulated_part: art_virm6; length: len_virm6; visual_effect_and_powered: ve_virm6; cost_factor: return 886; running_cost_factor: return 3453; purchase: koop_virm6; default: gfx_virm6; }
+}
+spriteset(koop_icm3, "gfx/koop_icm3_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_icm3, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_icm3_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_icm3, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_icm3_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_icm3, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_icm3_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_icm3, extra_callback_info1) { 1..8: return icm3; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_icm3, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; 6: return 4; 7: return 6; 8: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_icm3, position_in_articulated_veh) { 4: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_icm3, position_in_articulated_veh) { 1: g_icm_kop; 4: g_icm_pan; 7: g_icm_kopr; s_leeg; }
+item(FEAT_TRAINS, icm3, 1002) {
+  property { name: string(STR_ICM3); climates_available: ALL_CLIMATES; introduction_date: date(1983,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 160 km/h; power: 1690 hp; weight: 144 ton; tractive_effort_coefficient: 0.117;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 25; loading_speed: 5;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_icm3; length: len_icm3; visual_effect_and_powered: ve_icm3; cost_factor: return 457; running_cost_factor: return 1332; purchase: koop_icm3; default: gfx_icm3; }
+}
+spriteset(koop_icm4, "gfx/koop_icm4_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_icm4, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_icm4_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_icm4, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_icm4_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_icm4, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_icm4_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_icm4, extra_callback_info1) { 1..11: return icm4; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_icm4, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; 6: return 4; 7: return 6; 8: return 4; 9: return 4; 10: return 6; 11: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_icm4, position_in_articulated_veh) { 4: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_icm4, position_in_articulated_veh) { 1: g_icm_kop; 4: g_icm_pan; 7: g_icm_midr; 10: g_icm_kopr; s_leeg; }
+item(FEAT_TRAINS, icm4, 1003) {
+  property { name: string(STR_ICM4); climates_available: ALL_CLIMATES; introduction_date: date(1990,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 160 km/h; power: 2535 hp; weight: 192 ton; tractive_effort_coefficient: 0.117;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 25; loading_speed: 5;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); variant_group: icm3; }
+  graphics { articulated_part: art_icm4; length: len_icm4; visual_effect_and_powered: ve_icm4; cost_factor: return 578; running_cost_factor: return 1659; purchase: koop_icm4; default: gfx_icm4; }
+}
+spriteset(koop_sng3, "gfx/koop_sng3_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_sng3, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_sng3_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_sng3, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_sng3_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_sng3, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_sng3_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_sng3, extra_callback_info1) { 1..8: return sng3; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_sng3, position_in_articulated_veh) { 0: return 4; 1: return 4; 2: return 4; 3: return 4; 4: return 4; 5: return 4; 6: return 4; 7: return 4; 8: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_sng3, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_sng3, position_in_articulated_veh) { 1: g_sng_kop; 4: g_sng_mid; 7: g_sng_kopr; s_leeg; }
+item(FEAT_TRAINS, sng3, 1004) {
+  property { name: string(STR_SNG3); climates_available: ALL_CLIMATES; introduction_date: date(2018,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 160 km/h; power: 1287 hp; weight: 110 ton; tractive_effort_coefficient: 0.199;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 16; loading_speed: 13;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_sng3; length: len_sng3; visual_effect_and_powered: ve_sng3; cost_factor: return 304; running_cost_factor: return 1129; purchase: koop_sng3; default: gfx_sng3; }
+}
+spriteset(koop_sng4, "gfx/koop_sng4_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_sng4, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_sng4_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_sng4, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_sng4_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_sng4, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_sng4_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_sng4, extra_callback_info1) { 1..11: return sng4; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_sng4, position_in_articulated_veh) { 0: return 4; 1: return 4; 2: return 4; 3: return 4; 4: return 4; 5: return 4; 6: return 4; 7: return 4; 8: return 4; 9: return 4; 10: return 4; 11: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_sng4, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_sng4, position_in_articulated_veh) { 1: g_sng_kop; 4: g_sng_mid; 7: g_sng_midr; 10: g_sng_kopr; s_leeg; }
+item(FEAT_TRAINS, sng4, 1005) {
+  property { name: string(STR_SNG4); climates_available: ALL_CLIMATES; introduction_date: date(2018,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 160 km/h; power: 1931 hp; weight: 138 ton; tractive_effort_coefficient: 0.199;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 17; loading_speed: 13;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); variant_group: sng3; }
+  graphics { articulated_part: art_sng4; length: len_sng4; visual_effect_and_powered: ve_sng4; cost_factor: return 415; running_cost_factor: return 1203; purchase: koop_sng4; default: gfx_sng4; }
+}
+spriteset(koop_icng5, "gfx/koop_icng5_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_icng5, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_icng5_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_icng5, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_icng5_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_icng5, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_icng5_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_icng5, extra_callback_info1) { 1..14: return icng5; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_icng5, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; 6: return 4; 7: return 6; 8: return 4; 9: return 4; 10: return 6; 11: return 4; 12: return 4; 13: return 6; 14: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_icng5, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_icng5, position_in_articulated_veh) { 1: g_icng_kop; 4: g_icng_mid; 7: g_icng_mid; 10: g_icng_midr; 13: g_icng_kopr; s_leeg; }
+item(FEAT_TRAINS, icng5, 1006) {
+  property { name: string(STR_ICNG5); climates_available: ALL_CLIMATES; introduction_date: date(2023,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 200 km/h; power: 3413 hp; weight: 199 ton; tractive_effort_coefficient: 0.133;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 17; loading_speed: 5;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_icng5; length: len_icng5; visual_effect_and_powered: ve_icng5; cost_factor: return 654; running_cost_factor: return 1919; purchase: koop_icng5; default: gfx_icng5; }
+}
+spriteset(koop_icng8, "gfx/koop_icng8_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_icng8, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_icng8_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_icng8, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_icng8_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_icng8, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_icng8_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_icng8, extra_callback_info1) { 1..23: return icng8; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_icng8, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; 6: return 4; 7: return 6; 8: return 4; 9: return 4; 10: return 6; 11: return 4; 12: return 4; 13: return 6; 14: return 4; 15: return 4; 16: return 6; 17: return 4; 18: return 4; 19: return 6; 20: return 4; 21: return 4; 22: return 6; 23: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_icng8, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_icng8, position_in_articulated_veh) { 1: g_icng_kop; 4: g_icng_mid; 7: g_icng_mid; 10: g_icng_mid; 13: g_icng_midr; 16: g_icng_midr; 19: g_icng_midr; 22: g_icng_kopr; s_leeg; }
+item(FEAT_TRAINS, icng8, 1007) {
+  property { name: string(STR_ICNG8); climates_available: ALL_CLIMATES; introduction_date: date(2023,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 200 km/h; power: 4546 hp; weight: 286 ton; tractive_effort_coefficient: 0.133;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 17; loading_speed: 5;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); variant_group: icng5; }
+  graphics { articulated_part: art_icng8; length: len_icng8; visual_effect_and_powered: ve_icng8; cost_factor: return 840; running_cost_factor: return 2546; purchase: koop_icng8; default: gfx_icng8; }
+}
+spriteset(koop_am08, "gfx/koop_am08_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_am08, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_am08_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_am08, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_am08_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_am08, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_am08_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_am08, extra_callback_info1) { 1..8: return am08; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_am08, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 7; 5: return 4; 6: return 4; 7: return 6; 8: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_am08, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_am08, position_in_articulated_veh) { 1: g_am08_kop; 4: g_am08_mid; 7: g_am08_kopr; s_leeg; }
+item(FEAT_TRAINS, am08, 1008) {
+  property { name: string(STR_AM08); climates_available: ALL_CLIMATES; introduction_date: date(2012,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 160 km/h; power: 2950 hp; weight: 142 ton; tractive_effort_coefficient: 0.117;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 31; loading_speed: 5;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_am08; length: len_am08; visual_effect_and_powered: ve_am08; cost_factor: return 567; running_cost_factor: return 1652; purchase: koop_am08; default: gfx_am08; }
+}
+spriteset(koop_cfl2300, "gfx/koop_cfl2300_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_cfl2300, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_cfl2300_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_cfl2300, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_cfl2300_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_cfl2300, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_cfl2300_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_cfl2300, extra_callback_info1) { 1..8: return cfl2300; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_cfl2300, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; 6: return 4; 7: return 6; 8: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_cfl2300, position_in_articulated_veh) { 4: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_cfl2300, position_in_articulated_veh) { 1: g_kiss_kop; 4: g_kiss_pan; 7: g_kiss_kopr; s_leeg; }
+item(FEAT_TRAINS, cfl2300, 1009) {
+  property { name: string(STR_CFL2300); climates_available: ALL_CLIMATES; introduction_date: date(2014,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 160 km/h; power: 4023 hp; weight: 170 ton; tractive_effort_coefficient: 0.195;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 32; loading_speed: 15;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_cfl2300; length: len_cfl2300; visual_effect_and_powered: ve_cfl2300; cost_factor: return 434; running_cost_factor: return 1685; purchase: koop_cfl2300; default: gfx_cfl2300; }
+}
+spriteset(koop_ns1600, "gfx/koop_ns1600_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_ns1600, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_ns1600_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_ns1600, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_ns1600_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_ns1600, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_ns1600_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_ns1600, extra_callback_info1) { 1..2: return ns1600; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_ns1600, position_in_articulated_veh) { 0: return 4; 1: return 3; 2: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_ns1600, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_ns1600, position_in_articulated_veh) { 1: s_ns1600_0; s_leeg; }
+item(FEAT_TRAINS, ns1600, 1010) {
+  property { name: string(STR_NS1600); climates_available: ALL_CLIMATES; introduction_date: date(1981,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 180 km/h; power: 6088 hp; weight: 83 ton; tractive_effort_coefficient: 0.32;
+    refittable_cargo_classes: 0; cargo_capacity: 0;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_ns1600; length: len_ns1600; visual_effect_and_powered: ve_ns1600; cost_factor: return 526; running_cost_factor: return 2961; purchase: koop_ns1600; default: gfx_ns1600; }
+}
+spriteset(koop_ns6400, "gfx/koop_ns6400_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_ns6400, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_ns6400_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_ns6400, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_ns6400_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_ns6400, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_ns6400_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_ns6400, extra_callback_info1) { 1..2: return ns6400; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_ns6400, position_in_articulated_veh) { 0: return 3; 1: return 3; 2: return 3; return 3; }
+switch(FEAT_TRAINS, SELF, ve_ns6400, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_DIESEL, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_ns6400, position_in_articulated_veh) { 1: s_ns6400_0; s_leeg; }
+item(FEAT_TRAINS, ns6400, 1011) {
+  property { name: string(STR_NS6400); climates_available: ALL_CLIMATES; introduction_date: date(1988,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: RAIL; engine_class: ENGINE_CLASS_DIESEL; speed: 120 km/h; power: 1582 hp; weight: 82 ton; tractive_effort_coefficient: 0.38;
+    refittable_cargo_classes: 0; cargo_capacity: 0;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(); length: 8; running_cost_base: RUNNING_COST_DIESEL; running_cost_factor: 255; cost_factor: 73;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_DIESEL, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_ns6400; length: len_ns6400; visual_effect_and_powered: ve_ns6400; cost_factor: return 73; running_cost_factor: return 902; purchase: koop_ns6400; default: gfx_ns6400; }
+}
+spriteset(koop_hld77, "gfx/koop_hld77_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_hld77, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_hld77_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_hld77, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_hld77_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_hld77, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_hld77_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_hld77, extra_callback_info1) { 1..2: return hld77; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_hld77, position_in_articulated_veh) { 0: return 4; 1: return 2; 2: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_hld77, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_DIESEL, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_hld77, position_in_articulated_veh) { 1: s_hld77_0; s_leeg; }
+item(FEAT_TRAINS, hld77, 1012) {
+  property { name: string(STR_HLD77); climates_available: ALL_CLIMATES; introduction_date: date(1999,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: RAIL; engine_class: ENGINE_CLASS_DIESEL; speed: 100 km/h; power: 1542 hp; weight: 87 ton; tractive_effort_coefficient: 0.34;
+    refittable_cargo_classes: 0; cargo_capacity: 0;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(); length: 8; running_cost_base: RUNNING_COST_DIESEL; running_cost_factor: 255; cost_factor: 59;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_DIESEL, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_hld77; length: len_hld77; visual_effect_and_powered: ve_hld77; cost_factor: return 59; running_cost_factor: return 733; purchase: koop_hld77; default: gfx_hld77; }
+}
+spriteset(koop_hle28, "gfx/koop_hle28_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_hle28, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_hle28_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_hle28, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_hle28_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_hle28, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_hle28_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_hle28, extra_callback_info1) { 1..2: return hle28; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_hle28, position_in_articulated_veh) { 0: return 4; 1: return 4; 2: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_hle28, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_hle28, position_in_articulated_veh) { 1: s_hle28_0; s_leeg; }
+item(FEAT_TRAINS, hle28, 1013) {
+  property { name: string(STR_HLE28); climates_available: ALL_CLIMATES; introduction_date: date(2007,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 30; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 140 km/h; power: 7510 hp; weight: 86 ton; tractive_effort_coefficient: 0.35;
+    refittable_cargo_classes: 0; cargo_capacity: 0;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_hle28; length: len_hle28; visual_effect_and_powered: ve_hle28; cost_factor: return 481; running_cost_factor: return 2070; purchase: koop_hle28; default: gfx_hle28; }
+}
+spriteset(koop_cfl4000, "gfx/koop_cfl4000_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_cfl4000, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_cfl4000_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_cfl4000, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_cfl4000_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_cfl4000, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_cfl4000_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_cfl4000, extra_callback_info1) { 1..2: return cfl4000; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_cfl4000, position_in_articulated_veh) { 0: return 4; 1: return 4; 2: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_cfl4000, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_cfl4000, position_in_articulated_veh) { 1: s_cfl4000_0; s_leeg; }
+item(FEAT_TRAINS, cfl4000, 1014) {
+  property { name: string(STR_CFL4000); climates_available: ALL_CLIMATES; introduction_date: date(2004,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 30; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 140 km/h; power: 7510 hp; weight: 84 ton; tractive_effort_coefficient: 0.36;
+    refittable_cargo_classes: 0; cargo_capacity: 0;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_cfl4000; length: len_cfl4000; visual_effect_and_powered: ve_cfl4000; cost_factor: return 481; running_cost_factor: return 2070; purchase: koop_cfl4000; default: gfx_cfl4000; }
+}
+spriteset(koop_icng5b, "gfx/koop_icng5b_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_icng5b, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_icng5b_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_icng5b, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_icng5b_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_icng5b, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_icng5b_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_icng5b, extra_callback_info1) { 1..14: return icng5b; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_icng5b, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; 6: return 4; 7: return 6; 8: return 4; 9: return 4; 10: return 6; 11: return 4; 12: return 4; 13: return 6; 14: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_icng5b, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_icng5b, position_in_articulated_veh) { 1: g_icn2_kop; 4: g_icn2_mid; 7: g_icn2_mid; 10: g_icn2_midr; 13: g_icn2_kopr; s_leeg; }
+item(FEAT_TRAINS, icng5b, 1015) {
+  property { name: string(STR_ICNG5B); climates_available: ALL_CLIMATES; introduction_date: date(2024,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 200 km/h; power: 3413 hp; weight: 199 ton; tractive_effort_coefficient: 0.133;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 17; loading_speed: 5;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); variant_group: icng5; }
+  graphics { articulated_part: art_icng5b; length: len_icng5b; visual_effect_and_powered: ve_icng5b; cost_factor: return 654; running_cost_factor: return 1919; purchase: koop_icng5b; default: gfx_icng5b; }
+}
+spriteset(koop_icng8b, "gfx/koop_icng8b_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_icng8b, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_icng8b_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_icng8b, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_icng8b_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_icng8b, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_icng8b_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_icng8b, extra_callback_info1) { 1..23: return icng8b; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_icng8b, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; 6: return 4; 7: return 6; 8: return 4; 9: return 4; 10: return 6; 11: return 4; 12: return 4; 13: return 6; 14: return 4; 15: return 4; 16: return 6; 17: return 4; 18: return 4; 19: return 6; 20: return 4; 21: return 4; 22: return 6; 23: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_icng8b, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_icng8b, position_in_articulated_veh) { 1: g_icn2_kop; 4: g_icn2_mid; 7: g_icn2_mid; 10: g_icn2_mid; 13: g_icn2_midr; 16: g_icn2_midr; 19: g_icn2_midr; 22: g_icn2_kopr; s_leeg; }
+item(FEAT_TRAINS, icng8b, 1016) {
+  property { name: string(STR_ICNG8B); climates_available: ALL_CLIMATES; introduction_date: date(2024,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 200 km/h; power: 4546 hp; weight: 286 ton; tractive_effort_coefficient: 0.133;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 17; loading_speed: 5;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); variant_group: icng5; }
+  graphics { articulated_part: art_icng8b; length: len_icng8b; visual_effect_and_powered: ve_icng8b; cost_factor: return 840; running_cost_factor: return 2546; purchase: koop_icng8b; default: gfx_icng8b; }
+}
+spriteset(koop_ns3700, "gfx/koop_ns3700_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_ns3700, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_ns3700_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_ns3700, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_ns3700_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_ns3700, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_ns3700_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_ns3700, extra_callback_info1) { 1..1: return ns3700; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_ns3700, position_in_articulated_veh) { 0: return 8; 1: return 4; return 8; }
+switch(FEAT_TRAINS, SELF, ve_ns3700, position_in_articulated_veh) { 0: return visual_effect_and_powered(VISUAL_EFFECT_STEAM, -2, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_ns3700, position_in_articulated_veh) { 0: g_ns3700; 1: s_t3700_0; s_leeg; }
+item(FEAT_TRAINS, ns3700, 1017) {
+  property { name: string(STR_NS3700); climates_available: ALL_CLIMATES; introduction_date: date(1910,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 50; reliability_decay: 20;
+    track_type: RAIL; engine_class: ENGINE_CLASS_STEAM; speed: 110 km/h; power: 1350 hp; weight: 115 ton; tractive_effort_coefficient: 0.133;
+    refittable_cargo_classes: 0; cargo_capacity: 0;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(); length: 8; running_cost_base: RUNNING_COST_STEAM; running_cost_factor: 255; cost_factor: 76;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_STEAM, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_ns3700; length: len_ns3700; visual_effect_and_powered: ve_ns3700; cost_factor: return 76; running_cost_factor: return 1055; purchase: koop_ns3700; default: gfx_ns3700; }
+}
+spriteset(koop_t64, "gfx/koop_t64_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_t64, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_t64_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_t64, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_t64_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_t64, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_t64_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_t64, extra_callback_info1) { 1..1: return t64; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_t64, position_in_articulated_veh) { 0: return 8; 1: return 5; return 8; }
+switch(FEAT_TRAINS, SELF, ve_t64, position_in_articulated_veh) { 0: return visual_effect_and_powered(VISUAL_EFFECT_STEAM, -2, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_t64, position_in_articulated_veh) { 0: g_t64; 1: s_tt64_0; s_leeg; }
+item(FEAT_TRAINS, t64, 1018) {
+  property { name: string(STR_T64); climates_available: ALL_CLIMATES; introduction_date: date(1925,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 50; reliability_decay: 20;
+    track_type: RAIL; engine_class: ENGINE_CLASS_STEAM; speed: 100 km/h; power: 1180 hp; weight: 130 ton; tractive_effort_coefficient: 0.144;
+    refittable_cargo_classes: 0; cargo_capacity: 0;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(); length: 8; running_cost_base: RUNNING_COST_STEAM; running_cost_factor: 255; cost_factor: 60;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_STEAM, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_t64; length: len_t64; visual_effect_and_powered: ve_t64; cost_factor: return 60; running_cost_factor: return 838; purchase: koop_t64; default: gfx_t64; }
+}
+spriteset(koop_t81, "gfx/koop_t81_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_t81, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_t81_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_t81, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_t81_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_t81, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_t81_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_t81, extra_callback_info1) { 1..1: return t81; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_t81, position_in_articulated_veh) { 0: return 7; 1: return 4; return 7; }
+switch(FEAT_TRAINS, SELF, ve_t81, position_in_articulated_veh) { 0: return visual_effect_and_powered(VISUAL_EFFECT_STEAM, -2, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_t81, position_in_articulated_veh) { 0: g_t81; 1: s_tt81_0; s_leeg; }
+item(FEAT_TRAINS, t81, 1019) {
+  property { name: string(STR_T81); climates_available: ALL_CLIMATES; introduction_date: date(1925,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: RAIL; engine_class: ENGINE_CLASS_STEAM; speed: 55 km/h; power: 1260 hp; weight: 115 ton; tractive_effort_coefficient: 0.1676;
+    refittable_cargo_classes: 0; cargo_capacity: 0;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(); length: 8; running_cost_base: RUNNING_COST_STEAM; running_cost_factor: 255; cost_factor: 34;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_STEAM, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_t81; length: len_t81; visual_effect_and_powered: ve_t81; cost_factor: return 34; running_cost_factor: return 500; purchase: koop_t81; default: gfx_t81; }
+}
+spriteset(koop_mat24, "gfx/koop_mat24_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_mat24, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_mat24_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_mat24, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_mat24_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_mat24, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_mat24_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_mat24, extra_callback_info1) { 1..8: return mat24; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_mat24, position_in_articulated_veh) { 0: return 4; 1: return 4; 2: return 4; 3: return 4; 4: return 4; 5: return 4; 6: return 4; 7: return 4; 8: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_mat24, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_mat24, position_in_articulated_veh) { 1: g_mat24_pan; 4: g_mat24_mid; 7: g_mat24_kopr; s_leeg; }
+item(FEAT_TRAINS, mat24, 1020) {
+  property { name: string(STR_MAT24); climates_available: ALL_CLIMATES; introduction_date: date(1924,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 28; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 100 km/h; power: 1775 hp; weight: 130 ton; tractive_effort_coefficient: 0.172;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 22; loading_speed: 10;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 201;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_mat24; length: len_mat24; visual_effect_and_powered: ve_mat24; cost_factor: return 201; running_cost_factor: return 1408; purchase: koop_mat24; default: gfx_mat24; }
+}
+spriteset(koop_ns6300, "gfx/koop_ns6300_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_ns6300, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_ns6300_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_ns6300, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_ns6300_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_ns6300, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_ns6300_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_ns6300, extra_callback_info1) { 1..2: return ns6300; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_ns6300, position_in_articulated_veh) { 0: return 4; 1: return 2; 2: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_ns6300, position_in_articulated_veh) { 0: return visual_effect_and_powered(VISUAL_EFFECT_STEAM, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_ns6300, position_in_articulated_veh) { 1: g_ns6300; s_leeg; }
+item(FEAT_TRAINS, ns6300, 1021) {
+  property { name: string(STR_NS6300); climates_available: ALL_CLIMATES; introduction_date: date(1930,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 29; reliability_decay: 20;
+    track_type: RAIL; engine_class: ENGINE_CLASS_STEAM; speed: 90 km/h; power: 1600 hp; weight: 127 ton; tractive_effort_coefficient: 0.16;
+    refittable_cargo_classes: 0; cargo_capacity: 0;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(); length: 8; running_cost_base: RUNNING_COST_STEAM; running_cost_factor: 255; cost_factor: 70;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_STEAM, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_ns6300; length: len_ns6300; visual_effect_and_powered: ve_ns6300; cost_factor: return 70; running_cost_factor: return 750; purchase: koop_ns6300; default: gfx_ns6300; }
+}
+spriteset(koop_mat34, "gfx/koop_mat34_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_mat34, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_mat34_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_mat34, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_mat34_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_mat34, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_mat34_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_mat34, extra_callback_info1) { 1..8: return mat34; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_mat34, position_in_articulated_veh) { 0: return 4; 1: return 5; 2: return 4; 3: return 4; 4: return 5; 5: return 4; 6: return 4; 7: return 5; 8: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_mat34, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_DIESEL, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_mat34, position_in_articulated_veh) { 1: g_mat34_kop; 4: g_mat34_mid; 7: g_mat34_kopr; s_leeg; }
+item(FEAT_TRAINS, mat34, 1022) {
+  property { name: string(STR_MAT34); climates_available: ALL_CLIMATES; introduction_date: date(1934,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: RAIL; engine_class: ENGINE_CLASS_DIESEL; speed: 125 km/h; power: 820 hp; weight: 101 ton; tractive_effort_coefficient: 0.102;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 18; loading_speed: 5;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_DIESEL; running_cost_factor: 255; cost_factor: 208;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_DIESEL, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_mat34; length: len_mat34; visual_effect_and_powered: ve_mat34; cost_factor: return 208; running_cost_factor: return 1298; purchase: koop_mat34; default: gfx_mat34; }
+}
+spriteset(koop_am35, "gfx/koop_am35_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_am35, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_am35_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_am35, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_am35_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_am35, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_am35_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_am35, extra_callback_info1) { 1..11: return am35; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_am35, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; 6: return 4; 7: return 6; 8: return 4; 9: return 4; 10: return 6; 11: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_am35, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_am35, position_in_articulated_veh) { 1: g_am35_pan; 4: g_am35_mid; 7: g_am35_midr; 10: g_am35_kopr; s_leeg; }
+item(FEAT_TRAINS, am35, 1023) {
+  property { name: string(STR_AM35); climates_available: ALL_CLIMATES; introduction_date: date(1935,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 20; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 120 km/h; power: 1298 hp; weight: 210 ton; tractive_effort_coefficient: 0.168;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 29; loading_speed: 10;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_am35; length: len_am35; visual_effect_and_powered: ve_am35; cost_factor: return 541; running_cost_factor: return 3504; purchase: koop_am35; default: gfx_am35; }
+}
+spriteset(koop_mat36, "gfx/koop_mat36_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_mat36, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_mat36_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_mat36, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_mat36_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_mat36, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_mat36_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_mat36, extra_callback_info1) { 1..8: return mat36; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_mat36, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; 6: return 4; 7: return 6; 8: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_mat36, position_in_articulated_veh) { 4: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_mat36, position_in_articulated_veh) { 1: g_mat36_kop; 4: g_mat36_pan; 7: g_mat36_kopr; s_leeg; }
+item(FEAT_TRAINS, mat36, 1024) {
+  property { name: string(STR_MAT36); climates_available: ALL_CLIMATES; introduction_date: date(1936,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 20; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 125 km/h; power: 1776 hp; weight: 143 ton; tractive_effort_coefficient: 0.168;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 21; loading_speed: 10;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_mat36; length: len_mat36; visual_effect_and_powered: ve_mat36; cost_factor: return 294; running_cost_factor: return 1896; purchase: koop_mat36; default: gfx_mat36; }
+}
+spriteset(koop_nm12, "gfx/koop_nm12_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_nm12, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_nm12_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_nm12, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_nm12_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_nm12, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_nm12_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_nm12, extra_callback_info1) { 1..1: return nm12; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_nm12, position_in_articulated_veh) { 0: return 8; 1: return 5; return 8; }
+switch(FEAT_TRAINS, SELF, ve_nm12, position_in_articulated_veh) { 0: return visual_effect_and_powered(VISUAL_EFFECT_STEAM, -2, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_nm12, position_in_articulated_veh) { 0: g_nm12; 1: s_tt12_0; s_leeg; }
+item(FEAT_TRAINS, nm12, 1025) {
+  property { name: string(STR_NM12); climates_available: ALL_CLIMATES; introduction_date: date(1939,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 35; reliability_decay: 20;
+    track_type: RAIL; engine_class: ENGINE_CLASS_STEAM; speed: 140 km/h; power: 2500 hp; weight: 150 ton; tractive_effort_coefficient: 0.12;
+    refittable_cargo_classes: 0; cargo_capacity: 0;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(); length: 8; running_cost_base: RUNNING_COST_STEAM; running_cost_factor: 255; cost_factor: 159;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_STEAM, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_nm12; length: len_nm12; visual_effect_and_powered: ve_nm12; cost_factor: return 159; running_cost_factor: return 2235; purchase: koop_nm12; default: gfx_nm12; }
+}
+spriteset(koop_cfl5500, "gfx/koop_cfl5500_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_cfl5500, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_cfl5500_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_cfl5500, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_cfl5500_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_cfl5500, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_cfl5500_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_cfl5500, extra_callback_info1) { 1..3: return cfl5500; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_cfl5500, position_in_articulated_veh) { 0: return 4; 1: return 2; 2: return 4; 3: return 5; return 4; }
+switch(FEAT_TRAINS, SELF, ve_cfl5500, position_in_articulated_veh) { 0: return visual_effect_and_powered(VISUAL_EFFECT_STEAM, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_cfl5500, position_in_articulated_veh) { 1: g_cfl5500; 3: s_tt5500_0; s_leeg; }
+item(FEAT_TRAINS, cfl5500, 1026) {
+  property { name: string(STR_CFL5500); climates_available: ALL_CLIMATES; introduction_date: date(1948,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 20; reliability_decay: 20;
+    track_type: RAIL; engine_class: ENGINE_CLASS_STEAM; speed: 80 km/h; power: 1777 hp; weight: 156 ton; tractive_effort_coefficient: 0.2;
+    refittable_cargo_classes: 0; cargo_capacity: 0;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(); length: 8; running_cost_base: RUNNING_COST_STEAM; running_cost_factor: 255; cost_factor: 61;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_STEAM, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_cfl5500; length: len_cfl5500; visual_effect_and_powered: ve_cfl5500; cost_factor: return 61; running_cost_factor: return 850; purchase: koop_cfl5500; default: gfx_cfl5500; }
+}
+spriteset(koop_ns1200, "gfx/koop_ns1200_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_ns1200, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_ns1200_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_ns1200, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_ns1200_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_ns1200, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_ns1200_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_ns1200, extra_callback_info1) { 1..2: return ns1200; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_ns1200, position_in_articulated_veh) { 0: return 4; 1: return 3; 2: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_ns1200, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_ns1200, position_in_articulated_veh) { 1: s_ns1200_0; s_leeg; }
+item(FEAT_TRAINS, ns1200, 1027) {
+  property { name: string(STR_NS1200); climates_available: ALL_CLIMATES; introduction_date: date(1951,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 130 km/h; power: 2977 hp; weight: 108 ton; tractive_effort_coefficient: 0.184;
+    refittable_cargo_classes: 0; cargo_capacity: 0;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 201;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_ns1200; length: len_ns1200; visual_effect_and_powered: ve_ns1200; cost_factor: return 201; running_cost_factor: return 1303; purchase: koop_ns1200; default: gfx_ns1200; }
+}
+spriteset(koop_de2, "gfx/koop_de2_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_de2, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_de2_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_de2, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_de2_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_de2, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_de2_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_de2, extra_callback_info1) { 1..5: return de2; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_de2, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_de2, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_DIESEL, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_de2, position_in_articulated_veh) { 1: g_de2_kop; 4: g_de2_kopr; s_leeg; }
+item(FEAT_TRAINS, de2, 1028) {
+  property { name: string(STR_DE2); climates_available: ALL_CLIMATES; introduction_date: date(1953,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 30; reliability_decay: 20;
+    track_type: RAIL; engine_class: ENGINE_CLASS_DIESEL; speed: 120 km/h; power: 450 hp; weight: 85 ton; tractive_effort_coefficient: 0.191;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 22; loading_speed: 8;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_DIESEL; running_cost_factor: 255; cost_factor: 144;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_DIESEL, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_de2; length: len_de2; visual_effect_and_powered: ve_de2; cost_factor: return 144; running_cost_factor: return 781; purchase: koop_de2; default: gfx_de2; }
+}
+spriteset(koop_hle22, "gfx/koop_hle22_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_hle22, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_hle22_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_hle22, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_hle22_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_hle22, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_hle22_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_hle22, extra_callback_info1) { 1..2: return hle22; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_hle22, position_in_articulated_veh) { 0: return 4; 1: return 3; 2: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_hle22, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_hle22, position_in_articulated_veh) { 1: s_hle22_0; s_leeg; }
+item(FEAT_TRAINS, hle22, 1029) {
+  property { name: string(STR_HLE22); climates_available: ALL_CLIMATES; introduction_date: date(1954,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 130 km/h; power: 2333 hp; weight: 87 ton; tractive_effort_coefficient: 0.36;
+    refittable_cargo_classes: 0; cargo_capacity: 0;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 158;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_hle22; length: len_hle22; visual_effect_and_powered: ve_hle22; cost_factor: return 158; running_cost_factor: return 1021; purchase: koop_hle22; default: gfx_hle22; }
+}
+spriteset(koop_ns2200, "gfx/koop_ns2200_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_ns2200, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_ns2200_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_ns2200, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_ns2200_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_ns2200, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_ns2200_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_ns2200, extra_callback_info1) { 1..2: return ns2200; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_ns2200, position_in_articulated_veh) { 0: return 3; 1: return 3; 2: return 3; return 3; }
+switch(FEAT_TRAINS, SELF, ve_ns2200, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_DIESEL, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_ns2200, position_in_articulated_veh) { 1: s_ns2200_0; s_leeg; }
+item(FEAT_TRAINS, ns2200, 1030) {
+  property { name: string(STR_NS2200); climates_available: ALL_CLIMATES; introduction_date: date(1955,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 50; reliability_decay: 20;
+    track_type: RAIL; engine_class: ENGINE_CLASS_DIESEL; speed: 100 km/h; power: 900 hp; weight: 72 ton; tractive_effort_coefficient: 0.262;
+    refittable_cargo_classes: 0; cargo_capacity: 0;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(); length: 8; running_cost_base: RUNNING_COST_DIESEL; running_cost_factor: 255; cost_factor: 39;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_DIESEL, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_ns2200; length: len_ns2200; visual_effect_and_powered: ve_ns2200; cost_factor: return 39; running_cost_factor: return 430; purchase: koop_ns2200; default: gfx_ns2200; }
+}
+spriteset(koop_mat54, "gfx/koop_mat54_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_mat54, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_mat54_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_mat54, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_mat54_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_mat54, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_mat54_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_mat54, extra_callback_info1) { 1..11: return mat54; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_mat54, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; 6: return 4; 7: return 6; 8: return 4; 9: return 4; 10: return 6; 11: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_mat54, position_in_articulated_veh) { 4: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_mat54, position_in_articulated_veh) { 1: g_mat54_kop; 4: g_mat54_pan; 7: g_mat54_midr; 10: g_mat54_kopr; s_leeg; }
+item(FEAT_TRAINS, mat54, 1031) {
+  property { name: string(STR_MAT54); climates_available: ALL_CLIMATES; introduction_date: date(1956,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 25; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 140 km/h; power: 1824 hp; weight: 210 ton; tractive_effort_coefficient: 0.16;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 23; loading_speed: 10;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_mat54; length: len_mat54; visual_effect_and_powered: ve_mat54; cost_factor: return 385; running_cost_factor: return 1703; purchase: koop_mat54; default: gfx_mat54; }
+}
+spriteset(koop_cfl3600, "gfx/koop_cfl3600_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_cfl3600, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_cfl3600_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_cfl3600, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_cfl3600_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_cfl3600, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_cfl3600_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_cfl3600, extra_callback_info1) { 1..2: return cfl3600; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_cfl3600, position_in_articulated_veh) { 0: return 3; 1: return 3; 2: return 3; return 3; }
+switch(FEAT_TRAINS, SELF, ve_cfl3600, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_cfl3600, position_in_articulated_veh) { 1: s_cfl3600_0; s_leeg; }
+item(FEAT_TRAINS, cfl3600, 1032) {
+  property { name: string(STR_CFL3600); climates_available: ALL_CLIMATES; introduction_date: date(1958,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 120 km/h; power: 3554 hp; weight: 84 ton; tractive_effort_coefficient: 0.35;
+    refittable_cargo_classes: 0; cargo_capacity: 0;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 197;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_cfl3600; length: len_cfl3600; visual_effect_and_powered: ve_cfl3600; cost_factor: return 197; running_cost_factor: return 1281; purchase: koop_cfl3600; default: gfx_cfl3600; }
+}
+spriteset(koop_hld55, "gfx/koop_hld55_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_hld55, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_hld55_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_hld55, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_hld55_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_hld55, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_hld55_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_hld55, extra_callback_info1) { 1..2: return hld55; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_hld55, position_in_articulated_veh) { 0: return 4; 1: return 4; 2: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_hld55, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_DIESEL, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_hld55, position_in_articulated_veh) { 1: s_hld55_0; s_leeg; }
+item(FEAT_TRAINS, hld55, 1033) {
+  property { name: string(STR_HLD55); climates_available: ALL_CLIMATES; introduction_date: date(1961,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 35; reliability_decay: 20;
+    track_type: RAIL; engine_class: ENGINE_CLASS_DIESEL; speed: 120 km/h; power: 1924 hp; weight: 110 ton; tractive_effort_coefficient: 0.252;
+    refittable_cargo_classes: 0; cargo_capacity: 0;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(); length: 8; running_cost_base: RUNNING_COST_DIESEL; running_cost_factor: 255; cost_factor: 99;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_DIESEL, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_hld55; length: len_hld55; visual_effect_and_powered: ve_hld55; cost_factor: return 99; running_cost_factor: return 1077; purchase: koop_hld55; default: gfx_hld55; }
+}
+spriteset(koop_cfl1800, "gfx/koop_cfl1800_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_cfl1800, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_cfl1800_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_cfl1800, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_cfl1800_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_cfl1800, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_cfl1800_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_cfl1800, extra_callback_info1) { 1..2: return cfl1800; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_cfl1800, position_in_articulated_veh) { 0: return 4; 1: return 4; 2: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_cfl1800, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_DIESEL, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_cfl1800, position_in_articulated_veh) { 1: s_cfl1800_0; s_leeg; }
+item(FEAT_TRAINS, cfl1800, 1034) {
+  property { name: string(STR_CFL1800); climates_available: ALL_CLIMATES; introduction_date: date(1963,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 35; reliability_decay: 20;
+    track_type: RAIL; engine_class: ENGINE_CLASS_DIESEL; speed: 120 km/h; power: 1924 hp; weight: 110 ton; tractive_effort_coefficient: 0.252;
+    refittable_cargo_classes: 0; cargo_capacity: 0;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(); length: 8; running_cost_base: RUNNING_COST_DIESEL; running_cost_factor: 255; cost_factor: 99;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_DIESEL, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_cfl1800; length: len_cfl1800; visual_effect_and_powered: ve_cfl1800; cost_factor: return 99; running_cost_factor: return 1077; purchase: koop_cfl1800; default: gfx_cfl1800; }
+}
+spriteset(koop_mat64, "gfx/koop_mat64_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_mat64, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_mat64_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_mat64, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_mat64_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_mat64, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_mat64_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_mat64, extra_callback_info1) { 1..5: return mat64; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_mat64, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_mat64, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_mat64, position_in_articulated_veh) { 1: g_mat64_pan; 4: g_mat64_kopr; s_leeg; }
+item(FEAT_TRAINS, mat64, 1035) {
+  property { name: string(STR_MAT64); climates_available: ALL_CLIMATES; introduction_date: date(1968,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 140 km/h; power: 681 hp; weight: 86 ton; tractive_effort_coefficient: 0.16;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 24; loading_speed: 10;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 201;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_mat64; length: len_mat64; visual_effect_and_powered: ve_mat64; cost_factor: return 201; running_cost_factor: return 888; purchase: koop_mat64; default: gfx_mat64; }
+}
+spriteset(koop_mat64g, "gfx/koop_mat64g_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_mat64g, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_mat64g_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_mat64g, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_mat64g_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_mat64g, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_mat64g_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_mat64g, extra_callback_info1) { 1..5: return mat64g; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_mat64g, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_mat64g, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_mat64g, position_in_articulated_veh) { 1: g_mat6g_pan; 4: g_mat6g_kopr; s_leeg; }
+item(FEAT_TRAINS, mat64g, 1036) {
+  property { name: string(STR_MAT64G); climates_available: ALL_CLIMATES; introduction_date: date(1966,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 140 km/h; power: 681 hp; weight: 86 ton; tractive_effort_coefficient: 0.16;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 24; loading_speed: 10;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 201;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); variant_group: mat64; }
+  graphics { articulated_part: art_mat64g; length: len_mat64g; visual_effect_and_powered: ve_mat64g; cost_factor: return 201; running_cost_factor: return 888; purchase: koop_mat64g; default: gfx_mat64g; }
+}
+spriteset(koop_mat64t, "gfx/koop_mat64t_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_mat64t, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_mat64t_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_mat64t, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_mat64t_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_mat64t, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_mat64t_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_mat64t, extra_callback_info1) { 1..11: return mat64t; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_mat64t, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; 6: return 4; 7: return 6; 8: return 4; 9: return 4; 10: return 6; 11: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_mat64t, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_mat64t, position_in_articulated_veh) { 1: g_mat64_kop; 4: g_mat64_mpa; 7: g_mat64_midr; 10: g_mat64_kopr; s_leeg; }
+item(FEAT_TRAINS, mat64t, 1037) {
+  property { name: string(STR_MAT64T); climates_available: ALL_CLIMATES; introduction_date: date(1968,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 140 km/h; power: 1877 hp; weight: 163 ton; tractive_effort_coefficient: 0.16;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 25; loading_speed: 10;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); }
+  graphics { articulated_part: art_mat64t; length: len_mat64t; visual_effect_and_powered: ve_mat64t; cost_factor: return 418; running_cost_factor: return 1850; purchase: koop_mat64t; default: gfx_mat64t; }
+}
+spriteset(koop_mat64tg, "gfx/koop_mat64tg_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_mat64tg, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_mat64tg_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_mat64tg, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_mat64tg_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_mat64tg, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_mat64tg_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_mat64tg, extra_callback_info1) { 1..11: return mat64tg; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_mat64tg, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; 6: return 4; 7: return 6; 8: return 4; 9: return 4; 10: return 6; 11: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_mat64tg, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_mat64tg, position_in_articulated_veh) { 1: g_mat6g_kop; 4: g_mat6g_mpa; 7: g_mat6g_midr; 10: g_mat6g_kopr; s_leeg; }
+item(FEAT_TRAINS, mat64tg, 1038) {
+  property { name: string(STR_MAT64TG); climates_available: ALL_CLIMATES; introduction_date: date(1964,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 140 km/h; power: 1877 hp; weight: 163 ton; tractive_effort_coefficient: 0.16;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 25; loading_speed: 10;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); variant_group: mat64t; }
+  graphics { articulated_part: art_mat64tg; length: len_mat64tg; visual_effect_and_powered: ve_mat64tg; cost_factor: return 418; running_cost_factor: return 1850; purchase: koop_mat64tg; default: gfx_mat64tg; }
+}
+spriteset(koop_icmm3, "gfx/koop_icmm3_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_icmm3, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_icmm3_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_icmm3, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_icmm3_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_icmm3, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_icmm3_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_icmm3, extra_callback_info1) { 1..8: return icmm3; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_icmm3, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; 6: return 4; 7: return 6; 8: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_icmm3, position_in_articulated_veh) { 4: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_icmm3, position_in_articulated_veh) { 1: g_icmm_kop; 4: g_icmm_pan; 7: g_icmm_kopr; s_leeg; }
+item(FEAT_TRAINS, icmm3, 1039) {
+  property { name: string(STR_ICMM3); climates_available: ALL_CLIMATES; introduction_date: date(2007,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 160 km/h; power: 1690 hp; weight: 143 ton; tractive_effort_coefficient: 0.117;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 28; loading_speed: 5;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); variant_group: icm3; }
+  graphics { articulated_part: art_icmm3; length: len_icmm3; visual_effect_and_powered: ve_icmm3; cost_factor: return 512; running_cost_factor: return 1492; purchase: koop_icmm3; default: gfx_icmm3; }
+}
+spriteset(koop_icmm4, "gfx/koop_icmm4_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_icmm4, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_icmm4_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_icmm4, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_icmm4_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_icmm4, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_icmm4_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_icmm4, extra_callback_info1) { 1..11: return icmm4; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_icmm4, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; 6: return 4; 7: return 6; 8: return 4; 9: return 4; 10: return 6; 11: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_icmm4, position_in_articulated_veh) { 4: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_icmm4, position_in_articulated_veh) { 1: g_icmm_kop; 4: g_icmm_pan; 7: g_icmm_midr; 10: g_icmm_kopr; s_leeg; }
+item(FEAT_TRAINS, icmm4, 1040) {
+  property { name: string(STR_ICMM4); climates_available: ALL_CLIMATES; introduction_date: date(2010,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 160 km/h; power: 2535 hp; weight: 191 ton; tractive_effort_coefficient: 0.117;
+    refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: PASS; cargo_capacity: 28; loading_speed: 5;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(TRAIN_FLAG_MU); length: 8; running_cost_base: RUNNING_COST_ELECTRIC; running_cost_factor: 255; cost_factor: 255;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); variant_group: icm3; }
+  graphics { articulated_part: art_icmm4; length: len_icmm4; visual_effect_and_powered: ve_icmm4; cost_factor: return 647; running_cost_factor: return 1858; purchase: koop_icmm4; default: gfx_icmm4; }
+}
+spriteset(koop_t64p, "gfx/koop_t64p_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_t64p, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_t64p_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_t64p, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_t64p_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_t64p, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_t64p_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_t64p, extra_callback_info1) { 1..1: return t64p; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_t64p, position_in_articulated_veh) { 0: return 8; 1: return 5; return 8; }
+switch(FEAT_TRAINS, SELF, ve_t64p, position_in_articulated_veh) { 0: return visual_effect_and_powered(VISUAL_EFFECT_STEAM, -2, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_t64p, position_in_articulated_veh) { 0: g_t64p; 1: s_tt64p_0; s_leeg; }
+item(FEAT_TRAINS, t64p, 1041) {
+  property { name: string(STR_T64P); climates_available: ALL_CLIMATES; introduction_date: date(1919,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 50; reliability_decay: 20;
+    track_type: RAIL; engine_class: ENGINE_CLASS_STEAM; speed: 100 km/h; power: 1180 hp; weight: 130 ton; tractive_effort_coefficient: 0.144;
+    refittable_cargo_classes: 0; cargo_capacity: 0;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(); length: 8; running_cost_base: RUNNING_COST_STEAM; running_cost_factor: 255; cost_factor: 60;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_STEAM, 0, DISABLE_WAGON_POWER); variant_group: t64; }
+  graphics { articulated_part: art_t64p; length: len_t64p; visual_effect_and_powered: ve_t64p; cost_factor: return 60; running_cost_factor: return 838; purchase: koop_t64p; default: gfx_t64p; }
+}
+spriteset(koop_t81p, "gfx/koop_t81p_1x_8bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_t81p, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_t81p_1x_32bpp.png") { [0,0,62,17,-31,-12] }
+alternative_sprites(koop_t81p, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_t81p_2x_32bpp.png") { [0,0,124,34,-62,-24] }
+alternative_sprites(koop_t81p, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_t81p_4x_32bpp.png") { [0,0,248,68,-124,-48] }
+switch(FEAT_TRAINS, SELF, art_t81p, extra_callback_info1) { 1..1: return t81p; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
+switch(FEAT_TRAINS, SELF, len_t81p, position_in_articulated_veh) { 0: return 7; 1: return 4; return 7; }
+switch(FEAT_TRAINS, SELF, ve_t81p, position_in_articulated_veh) { 0: return visual_effect_and_powered(VISUAL_EFFECT_STEAM, -2, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_t81p, position_in_articulated_veh) { 0: g_t81p; 1: s_tt81p_0; s_leeg; }
+item(FEAT_TRAINS, t81p, 1042) {
+  property { name: string(STR_T81P); climates_available: ALL_CLIMATES; introduction_date: date(1919,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
+    track_type: RAIL; engine_class: ENGINE_CLASS_STEAM; speed: 55 km/h; power: 1260 hp; weight: 115 ton; tractive_effort_coefficient: 0.1676;
+    refittable_cargo_classes: 0; cargo_capacity: 0;
+    sprite_id: SPRITE_ID_NEW_TRAIN; misc_flags: bitmask(); length: 8; running_cost_base: RUNNING_COST_STEAM; running_cost_factor: 255; cost_factor: 34;
+    visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_STEAM, 0, DISABLE_WAGON_POWER); variant_group: t81; }
+  graphics { articulated_part: art_t81p; length: len_t81p; visual_effect_and_powered: ve_t81p; cost_factor: return 34; running_cost_factor: return 500; purchase: koop_t81p; default: gfx_t81p; }
+}

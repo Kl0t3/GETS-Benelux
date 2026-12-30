@@ -1,0 +1,47 @@
+##grflangid 0x01
+STR_NAME :Benelux Add-on for GETS 0.17
+STR_DESC :Dutch, Belgian and Luxembourg trains in the style and scale of GETS (German Extrazoom Trainset).{}{}Based on GETS by GarlicBread42 and contributors, GPL v2.{}Partly made from GETS voxel models. Rendered with GoRender by Timberwolf (Matt Kimber); render settings and palette from BRETS by Su1phur.
+STR_URL :https://github.com/Kl0t3/GETS-Benelux
+STR_VIRM4 :NS VIRM (4 cars)
+STR_VIRM6 :NS VIRM (6 cars)
+STR_ICM3 :NS ICM "Koploper" (3 cars)
+STR_ICM4 :NS ICM "Koploper" (4 cars)
+STR_SNG3 :NS SNG Sprinter (3 cars)
+STR_SNG4 :NS SNG Sprinter (4 cars)
+STR_ICNG5 :NS ICNG (5 cars)
+STR_ICNG8 :NS ICNG (8 cars)
+STR_AM08 :NMBS/SNCB AM08 "Desiro ML" (3 cars)
+STR_CFL2300 :CFL 2300 "KISS" (3 cars)
+STR_NS1600 :NS 1600
+STR_NS6400 :NS 6400
+STR_HLD77 :NMBS/SNCB 77
+STR_HLE28 :NMBS/SNCB 28 "Traxx"
+STR_CFL4000 :CFL 4000 "Traxx"
+STR_ICNG5B :NS ICNG (5 cars, new livery)
+STR_ICNG8B :NS ICNG (8 cars, new livery)
+STR_NS3700 :NS 3700 "Jumbo" (steam)
+STR_T64 :NMBS/SNCB Type 64 (steam)
+STR_T81 :NMBS/SNCB Type 81 (steam)
+STR_MAT24 :NS Mat '24 "Blokkendoos" (3 cars)
+STR_NS6300 :NS 6300 (steam)
+STR_MAT34 :NS Mat '34 DE3 (3 cars)
+STR_AM35 :NMBS/SNCB AM35 (4 cars)
+STR_MAT36 :NS Mat '36 (3 cars)
+STR_NM12 :NMBS/SNCB Type 12 (steam)
+STR_CFL5500 :CFL 5500 (steam)
+STR_NS1200 :NS 1200
+STR_DE2 :NS DE2 "Blauwe Engel" (2 cars)
+STR_HLE22 :NMBS/SNCB 22
+STR_NS2200 :NS 2200
+STR_MAT54 :NS Mat '54 "Hondekop" (4 cars)
+STR_CFL3600 :CFL 3600
+STR_HLD55 :NMBS/SNCB 55
+STR_CFL1800 :CFL 1800
+STR_MAT64 :NS Mat '64 Plan V (2 cars)
+STR_MAT64G :NS Mat '64 Plan V (2 cars, green)
+STR_MAT64T :NS Mat '64 Plan T (4 cars)
+STR_MAT64TG :NS Mat '64 Plan T (4 cars, green)
+STR_ICMM3 :NS ICMm "Koploper" (3 cars, modernised)
+STR_ICMM4 :NS ICMm "Koploper" (4 cars, modernised)
+STR_T64P :NMBS/SNCB Type 64 (steam, Prussian livery)
+STR_T81P :NMBS/SNCB Type 81 (steam, Prussian livery)

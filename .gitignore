@@ -1,0 +1,6 @@
+build/
+.nmlcache/
+__pycache__/
+*.pyc
+Voxels/*_[1-9].vox
+*.grf

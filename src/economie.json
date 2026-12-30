@@ -1,0 +1,346 @@
+{
+"virm4": [
+88284,
+8281,
+0.156,
+40,
+15,
+"DB BR 445 Four part NahSH livery"
+],
+"virm6": [
+129843,
+12140,
+0.109,
+40,
+15,
+"DB BR 445 Six part, DB Regio livery"
+],
+"icm3": [
+66928,
+4684,
+0.117,
+40,
+5,
+"BR 460 \"Desiro ML\" ODEG 3-part"
+],
+"icm4": [
+84607,
+5834,
+0.117,
+40,
+5,
+"BR 460 \"Desiro ML\" ODEG 4-part"
+],
+"sng3": [
+44560,
+3968,
+0.199,
+40,
+13,
+"BR 428 \"Flirt 2\" 3-part VIAS livery"
+],
+"sng4": [
+60852,
+4230,
+0.199,
+40,
+13,
+"BR 428 \"Flirt 2\" 4-part RRX livery"
+],
+"icng5": [
+95778,
+6746,
+0.133,
+40,
+5,
+"DB BR 4110 Stadler KISS IC 2 (4-part)"
+],
+"icng8": [
+122974,
+8952,
+0.133,
+40,
+5,
+"DB BR 4010 Stadler KISS IC 2 (6-part)"
+],
+"am08": [
+82990,
+5809,
+0.117,
+40,
+5,
+"BR 460 \"Desiro ML\" ODEG 3-part"
+],
+"cfl2300": [
+63541,
+5924,
+0.195,
+40,
+15,
+"DB BR 445 Three part NahSH livery"
+],
+"ns1600": [
+77018,
+10411,
+null,
+40,
+null,
+"DB BR 111"
+],
+"ns6400": [
+10632,
+3435,
+null,
+40,
+null,
+"Vossloh G 1700 BB HGK livery"
+],
+"hld77": [
+8636,
+2790,
+null,
+40,
+null,
+"Vossloh G 1700 BB HGK livery"
+],
+"hle28": [
+70489,
+7279,
+null,
+30,
+null,
+"DB BR 185.2 \"Traxx 2\""
+],
+"cfl4000": [
+70489,
+7279,
+null,
+30,
+null,
+"DB BR 185.2 \"Traxx 2\""
+],
+"icng5b": [
+95778,
+6746,
+0.133,
+40,
+5,
+"DB BR 4110 Stadler KISS IC 2 (4-part)"
+],
+"icng8b": [
+122974,
+8952,
+0.133,
+40,
+5,
+"DB BR 4010 Stadler KISS IC 2 (6-part)"
+],
+"ns3700": [
+11061,
+4323,
+null,
+50,
+null,
+"KPEV P 8 DRG/DB BR 38.10"
+],
+"t64": [
+8789,
+3435,
+null,
+50,
+null,
+"KPEV P 8 DRG/DB BR 38.10"
+],
+"t81": [
+4980,
+2050,
+0.1676,
+40,
+null,
+"KPEV G 8.1 DRG/DB BR 55.25"
+],
+"mat24": [
+29472,
+4952,
+0.172,
+28,
+10,
+"DRG/DB ET 65 Four part"
+],
+"ns6300": [
+10195,
+3076,
+null,
+29,
+null,
+"DRG/DB BR 85"
+],
+"mat34": [
+30510,
+4943,
+0.102,
+40,
+5,
+"DRG/DB SVT 137 \"Bauart Hamburg\""
+],
+"am35": [
+79296,
+12318,
+0.168,
+20,
+10,
+"DRG/DB ET 31 4-part"
+],
+"mat36": [
+43066,
+6665,
+0.168,
+20,
+10,
+"DRG/DB ET 31 3-part"
+],
+"nm12": [
+23271,
+9163,
+null,
+35,
+null,
+"DRG BR 01.10 red livery (streamlined)"
+],
+"cfl5500": [
+8998,
+3486,
+null,
+20,
+null,
+"DRG BR 52"
+],
+"ns1200": [
+29488,
+4581,
+null,
+40,
+null,
+"DB E 41/141"
+],
+"de2": [
+21126,
+2976,
+0.191,
+30,
+8,
+"DB VT 12.5 Three part"
+],
+"hle22": [
+23109,
+3590,
+null,
+40,
+null,
+"DB E 41/141"
+],
+"ns2200": [
+5753,
+1636,
+null,
+50,
+null,
+"DB V100/BR 211/212"
+],
+"mat54": [
+56324,
+5986,
+0.16,
+25,
+10,
+"DB ET 30"
+],
+"cfl3600": [
+28893,
+4503,
+null,
+40,
+null,
+"DB E 40/140"
+],
+"hld55": [
+14536,
+4101,
+null,
+35,
+null,
+"DB V160/BR 216"
+],
+"cfl1800": [
+14536,
+4101,
+null,
+35,
+null,
+"DB V160/BR 216"
+],
+"mat64": [
+29386,
+3123,
+0.16,
+40,
+10,
+"DB ET 30"
+],
+"mat64g": [
+29386,
+3123,
+0.16,
+40,
+10,
+"DB ET 30"
+],
+"mat64t": [
+61222,
+6506,
+0.16,
+40,
+10,
+"DB ET 30"
+],
+"mat64tg": [
+61222,
+6506,
+0.16,
+40,
+10,
+"DB ET 30"
+],
+"icmm3": [
+74959,
+5247,
+0.117,
+40,
+5,
+"BR 460 \"Desiro ML\" ODEG 3-part"
+],
+"icmm4": [
+94760,
+6534,
+0.117,
+40,
+5,
+"BR 460 \"Desiro ML\" ODEG 4-part"
+],
+"t64p": [
+8789,
+3435,
+null,
+50,
+null,
+"KPEV P 8 DRG/DB BR 38.10"
+],
+"t81p": [
+4980,
+2050,
+0.1676,
+40,
+null,
+"KPEV G 8.1 DRG/DB BR 55.25"
+]
+}

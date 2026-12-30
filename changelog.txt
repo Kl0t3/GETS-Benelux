@@ -1,0 +1,21 @@
+Benelux Add-on for GETS - changelog
+
+0.17 First public release. Project address in the set now points to its own repository.
+0.16 Purchase and running costs automatically follow the cost settings of GETS.
+0.15 Prices, running costs, tractive effort, loading speed and lifespan balanced against GETS.
+     The purchase list shows the right number of seats.
+0.14 SNCB types 64 and 81 also in their original Prussian livery (from 1919); Belgian green from 1925.
+0.13 SNCB type 81 and tender redone from the dimensioned drawing of the G 8.1.
+0.12 All trains checked against drawings, dimensions and photographs.
+     Redone: NS 1200, NS 2200, SNCB 22, NS 3700, NS 6300, CFL 5500, NS 6400, SNCB 77 and Mat '24.
+     Improved: CFL 2300, SNG, AM08, SNCB type 64, NS 1600 and AM35.
+0.11 SNCB type 12 and CFL 3600 measured from drawings.
+0.10 CFL 5500 and SNCB type 12 repainted after photographs.
+0.9  VIRM and CFL 2300 run with a raised pantograph.
+0.8  Couplings fixed for all trains, in every direction.
+0.7  SNCB type 12, SNCB 55, CFL 1800 and CFL 3600 redone.
+0.6  Fronts of Hondekop, Mat '34, Mat '36 and Blauwe Engel redone.
+0.5  Mat '64 redone, Plan T and green livery added; ICM and modernised ICMm.
+0.4  19 historical trains (1910-1966), steam engines with moving rods.
+0.3  Rendered with GoRender; colours improved.
+0.2  First eleven trains.
