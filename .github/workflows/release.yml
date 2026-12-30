@@ -1,0 +1,21 @@
+# Builds the grf and the BaNaNaS package and publishes them as a release when a version tag is pushed
+name: Release
+on:
+  push:
+    tags: ['[0-9]*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install nml==0.9.0
+      - run: python build.py
+      - run: md5sum build/*/benelux_gets.grf
+      - run: gh release create "$GITHUB_REF_NAME" build/*/benelux_gets.grf build/*.zip --title "$GITHUB_REF_NAME" --notes "Put benelux_gets.grf in the newgrf folder of OpenTTD. The zip is the same file with readme, changelog and license. See changelog.txt for what is new."
+        env:
+          GH_TOKEN: ${{ github.token }}
