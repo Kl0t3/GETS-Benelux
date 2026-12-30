@@ -1,5 +1,10 @@
 Benelux Add-on for GETS - changelog
 
+0.18 NS ICNG redone from side drawings and photographs: five kinds of middle cars with the right length, doors and bogies
+     (Jacobs bogies, and normal bogies at the cabs and at the split in the middle), cab doors, pantographs on the
+     middle cars, large NS logo on the new livery. The trains are shorter than in 0.17.
+     All trains: cars no longer overlap and fronts are no longer cut off in the depot and vehicle lists (same settings as GETS).
+     Rendering from the repository works again (sprites were written to the wrong folder).
 0.17 First public release. Project address in the set now points to its own repository.
 0.16 Purchase and running costs automatically follow the cost settings of GETS.
 0.15 Prices, running costs, tractive effort, loading speed and lifespan balanced against GETS.

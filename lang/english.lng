@@ -1,5 +1,5 @@
 ##grflangid 0x01
-STR_NAME :Benelux Add-on for GETS 0.17
+STR_NAME :Benelux Add-on for GETS 0.18
 STR_DESC :Dutch, Belgian and Luxembourg trains in the style and scale of GETS (German Extrazoom Trainset).{}{}Based on GETS by GarlicBread42 and contributors, GPL v2.{}Partly made from GETS voxel models. Rendered with GoRender by Timberwolf (Matt Kimber); render settings and palette from BRETS by Su1phur.
 STR_URL :https://github.com/Kl0t3/GETS-Benelux
 STR_VIRM4 :NS VIRM (4 cars)

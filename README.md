@@ -101,9 +101,11 @@ python bouw.py nml               # writes benelux.nml and the language file
 | `src/brets` | Render settings and palette of BRETS |
 | `src/kosten.py`, `src/economie.json` | How each train is balanced against GETS |
 
+The scale and palette of the models are described in [SCALE.md](SCALE.md).
+
 ## Accuracy
 
-The models follow dimensioned drawings, published data and photographs. Main sources: loco-info.com, belrail.be, rail.lu, spoorgroepluxemburg.nl, the-blueprints.com, nicospilt.com, Wikipedia and Wikimedia Commons, and the introduction of *Stoomlocomotieven types 60, 62, 64 en 81 van de NMBS* (Delie, Moulin and Van Ussel).
+The models follow dimensioned drawings, published data and photographs. Main sources: loco-info.com, belrail.be, rail.lu, spoorgroepluxemburg.nl, railwiki.nl (ICNG), the-blueprints.com, nicospilt.com, Wikipedia and Wikimedia Commons, and the introduction of *Stoomlocomotieven types 60, 62, 64 en 81 van de NMBS* (Delie, Moulin and Van Ussel).
 
 Some values are estimates because no source was found:
 

@@ -152,40 +152,85 @@ def sng(deel,laad=False,panto=False):
         q=(X>L-7)&(Y<2.2)&(Z>8.5)&(Z<12); m.o[q]=1; m.c[q]=GR2
     eind_wand(m,v,kop); return m.prep()
 
+def ns_logo(v,xm,kl,hb=22,z0=12.5,z1=36.5,dik=2.1):
+    """groot NS-logo als doorlopende lijn, nagetekend van foto's van de 3314; xm = midden, hb = halve breedte. Van beide kanten gezien goed leesbaar."""
+    P=[(-.27,0),(-1,.52),(-.62,1),(-.1,1),(.27,0),(.62,0),(1,.48),(.62,1)]; P=[(a*hb,z0+b*(z1-z0)) for a,b in P]
+    def masker(X):
+        q=np.zeros_like(X,bool)
+        for (a,b),(c,d) in zip(P,P[1:]):
+            t=np.clip(((X-a)*(c-a)+(v.Z-b)*(d-b))/((c-a)**2+(d-b)**2),0,1); q|=np.hypot(X-a-t*(c-a),v.Z-b-t*(d-b))<dik
+        return q&(v.Z>z0-dik+.6)&(v.Z<z1+dik-.6)
+    v.zij((masker(v.X-xm),masker(xm-v.X)),kl,d=1)
 def icng(deel,laad=False,panto=False,stijl=1):
-    """stijl 1: gele deuren, blauwe raamband (3110); stijl 2: blauw dak, blauwe deuren, groot wit logo (3314)"""
-    kop=deel!='mid'; m=Model(); X,Y,Z=grid(m); L=m.L; BL=(24,60,160); ZW=(28,34,44)
+    """ICNG (Alstom Coradia Stream), opgemeten van de zijtekeningen op Railwiki (vijfdelig 109,4 m, achtdelig 164,9 m). Kleuren naar foto's van 3226 (stijl 1, 2023) en 3314 (stijl 2, 2024).
+    kop: 23,5 m, motordraaistel onder de cabine. mid: 18,2 m, jakobsdraaistel aan beide kanten. ein en twd: 21,2 m, naast de deling in het midden van de trein, met een gewoon draaistel aan de lage x-kant
+    en een jakobsdraaistel aan de hoge kant; ein heeft een deur per kant, twd twee. Met panto is mid de bak H/E en twd de bak C2."""
+    kop=deel=='kop'; deling=deel in ('ein','twd'); m=Model(L=230 if kop else 214 if deling else 184); X,Y,Z=grid(m); L=m.L; BL=(0,52,160); ZW=(28,34,44); GY=(76,84,100); RUIT=(44,60,88); oud_=stijl==1
+    # kast: rechte zijwand, neus loopt van de koppeling schuin naar het dak
     hw=20.6-glad((Z-37)/11)**2*7; top=48-(Y/20.6)**3*5; t=glad((Z-16)/33)
-    fr=L-1.5-t**1.25*33-(Y/20.6)**2.4*(10+4*t)-glad((12-Z)/8)*3 if kop else np.full_like(X,L)
-    x2=L-(66 if kop else 50); bo=((X>5)&(X<51))|((X>x2-1)&(X<x2+45)); z0=np.where(bo,10,5.5); body=(Y<hw)&(Z<top)&(Z>z0)&(X<fr); m.o[body]=1; m.c[body]=GEEL; v=V(m,9)
-    m.c[body&((Z>43.5)|((Y<hw-3)&(Z>39)))]=(76,84,100) if stijl==1 else BL
-    v.zij((v.Z>39)&(v.Z<44.5)&(v.X<(L-46 if kop else L)),BL,waar=is_(GEEL))
-    wi=[(8,24),(27,43),(68,84),(87,103),(106,122)] if kop else [(8,24),(27,40),(68,84),(87,103),(106,122),(125,141),(144,160),(190,204),(207,222)]
-    dr=((47,62),(128,143)) if kop else ((44,62),(168,186))
-    if stijl==1:
-        v.band(3,(L-84 if kop else L-3),19,35.5,BL,waar=is_(GEEL))
-        if kop: v.zij((v.X>=L-86)&(v.X<L-56)&(v.Z<35.5)&(v.Z>19-glad((v.X-(L-84))/26)*9)&(v.X<L-58-(v.Z-10)*.35),BL,waar=is_(GEEL))      # golf omlaag achter de cabine
-    for a,b in wi: v.raam(a,b,20,34.5)
-    if kop: v.raam(L-83,L-70,21,34.5)
-    for a,b in dr: v.deur(a,b,9.5,38,GEEL if stijl==1 else BL,midden=(120,92,0) if stijl==1 else (12,36,110)); open_deur(v,a,b,9.5,38) if laad else None
-    v.band(0,L-(30 if kop else 0),8,11,D3,waar=is_(GEEL,BL)); v.band(52,x2-2,5.5,8,D2)
-    if stijl==1: v.tekst('NS',(L-58) if kop else 110,13,D3)
-    elif kop:   # groot wit NS-logo (twee schuine pijlen) achter de cabine
-        for q0,kant in ((0,1),(14,-1)):
-            c=v.X-(L-84)-q0; k=(np.abs((c-7)*.95-kant*(v.Z-23)*.0-np.abs(v.Z-23)*(-.8 if kant>0 else .8))<2.6)&(v.Z>13)&(v.Z<33); v.zij(k,WIT,waar=is_(GEEL),d=1)
-    onderstel(m,x2); desiro_dak(m,0,panto,kop,licht=1.1)
+    fr=L-1.5-t**1.25*32-(Y/20.6)**3*(8+2*t)-glad((12-Z)/8)*3 if kop else np.full_like(X,L)
+    bo=((X>9)&(X<56) if deling else X<24)|((X>152)&(X<200) if kop else X>L-24); z0=np.where(bo,10,5.5); body=(Y<hw)&(Z<top)&(Z>z0)&(X<fr); m.o[body]=1; m.c[body]=GEEL; v=V(m,9)
+    dak=body&((Z>43.5)|((Y<hw-3)&(Z>39))); m.c[dak]=GY if oud_ else BL
+    dr={'kop':[(125,143)],'mid':[(130,148)],'ein':[(160.5,179)],'twd':[(66.8,85),(160.5,179)]}[deel]
+    wi={'kop':[(7,28),(34.5,52),(57,74.5),(80,97.5),(102.5,120)],'mid':[(8,30),(36,54),(59,77),(82,96 if panto else 100)]+([] if panto else [(105,123)])+[(154,176)],
+        'ein':[(8,30),(37.5,60),(66,84),(89.5,107.5),(113,131),(136.5,154.5),(185.5,207.5)],'twd':[(8,30),(37.5,60),(89.5,107.5),(113,131),(136.5,154.5),(185.5,207.5)]}[deel]
+    klein=[(147.5,162),(167,181)] if kop else []; bord={'kop':(82,95),'mid':(83,96)}.get(deel,(116,129))
+    if oud_:
+        v.zij((v.Z>39.4)&(v.Z<44.5)&(v.X<(L-40 if kop else L)),BL,waar=is_(GEEL))
+        onder=18.4+glad((v.X-164)/22)**1.6*7 if kop else np.full_like(v.X,18.4); v.zij((v.Z>onder)&(v.Z<34.6)&(v.X<(188 if kop else L)),BL,waar=is_(GEEL))
+        v.band(0,196 if kop else L,5,10,GR3,waar=is_(GEEL))
+    else:
+        if kop:      # blauw zakt achter de cabine schuin omlaag en loopt om de voorruit heen
+            m.c[m.o&(Z>np.interp(X,[166,190,L],[43.5,29,28]))&(X>166)]=BL
+        v.zij((v.Z>8)&(v.Z<12-(glad((v.X-144)/8)*5 if kop else 0)),BL,waar=is_(GEEL)); v.band(0,196 if kop else L,5,8,D2)
+        ns_logo(v,{'kop':168,'mid':79,'ein':110}.get(deel,122),WIT,hb=22 if kop else 24)
+    for a,b in wi: v.raam(a,b,19.4,33.4)
+    for a,b in klein: v.raam(a,b,22.6,33.4)
+    v.band(*bord,36,38.8,D4,d=1); v.band(bord[0]+2,bord[1]-2,36.8,38,(228,144,32),d=1)
+    # enkele deuren van 1,6 m met een ruit in het midden
+    K=GEEL if oud_ else BL
+    for a,b in dr:
+        v.band(a,b,9,39.4,D4 if oud_ else (12,36,110)); v.band(a+1.4,b-1.4,10,38.2,K); v.raam((a+b)/2-4,(a+b)/2+4,20.5,34.5,rand=D3)
+        if laad: open_deur(v,a,b,9,39.4)
+    if deel=='mid' and panto: v.band(100,110,10,33.6,(196,150,0) if not oud_ else (20,40,120),d=1); v.band(101,109,11,32.6,GEEL if not oud_ else BL,d=1,waar=is_((196,150,0),(20,40,120)))      # luik naast het toilet
+    # dak: lange rij apparatuur; op de middenbakken met stroomafnemers staat die ertussen
+    kl=lambda c:np.clip(c*1.1+8,0,235); n='BR_460_front_ODEG'
+    if panto:      # een stroomafnemer omhoog, een omlaag
+        if deling: plak(m,n,5,75,45,67,L-74,ymax=17,kl=kl,spiegel=True); plak(m,n,95,165,45,54,66,ymax=17,kl=kl); x=X-32
+        else: plak(m,n,5,75,45,67,4,ymax=17,kl=kl); plak(m,n,95,155,45,54,78,ymax=17,kl=kl); x=X-(L-38)
+        q=(x>1)&(x<29)&(Z>45)&(Z<50)&(((np.abs(Y-6)<1)&(Z>48))|((Y<7)&(Z>48)&((np.abs(x-3)<1)|(np.abs(x-27)<1)))|((np.abs(Y-6)<1)&((np.abs(x-5)<1)|(np.abs(x-25)<1)))); m.o[q]=1; m.c[q]=GR3
+        q=(x>3)&(x<27)&(np.abs(Y-np.interp(x,[3,27],[4.5,1]))<.9)&(Z>50)&(Z<51.4); m.o[q]=1; m.c[q]=GR2; q=(np.abs(x-4)<1)&(Y<11)&(Z>51)&(Z<52.4); m.o[q]=1; m.c[q]=D4
+    else:
+        for x in {'kop':(8,90),'mid':(14,98)}.get(deel,(26,122)): plak(m,n,95,165,45,54,x,ymax=17,kl=kl)
     if kop:
-        ed=fr-X; VX=L-60
-        m.c[m.o&(X>L-66)&(X<L-20)&(Z>40)&(Y>-1)&((Z>43.5)|(Y<14))]=GEEL if stijl==1 else BL
-        if stijl==2: m.c[m.o&(X>L-66)&(ed<30)&(Z>36)]=BL
-        k=m.o&(X>L-62)&(X<L-40)&(Z>43.8)&(Y<9)&((X.astype(int)%4)==0); m.c[k]=D2                                    # roosters boven de cabine
-        r_=16.4-(v.ZF-25)*.10; v.voor((v.ZF>25)&(v.ZF<44.5)&(v.YF<r_),ZW,vanaf=VX); v.voor((v.ZF>27)&(v.ZF<40.5)&(v.YF<r_-2),(44,60,88),vanaf=VX); v.voor((v.ZF>37.6)&(v.ZF<39.8)&(v.YF<10.5),(110,130,156),vanaf=VX); v.voor((v.ZF>41.2)&(v.ZF<43.4)&(v.YF<7),(236,170,30),vanaf=VX)
-        v.voor((v.ZF>45.6)&(v.YF<2),LAMP,vanaf=VX,d=2)
-        p=(v.X>L-50+(36-v.Z)*.2)&(v.X<L-27-(v.Z-26)*.85+4)&(v.Z>25.5)&(v.Z<38); v.zij(p,ZW,maxy=20); v.zij((v.X>L-48+(36-v.Z)*.2)&(v.X<L-31-(v.Z-26)*.85+2)&(v.Z>27.4)&(v.Z<36),v.ruis())
-        v.band(L-58,L-52,12,37,(196,150,0),d=1) if stijl==1 else None
-        k=m.o&(Z>17.6)&(Z<23.5)&(Y>9.5)&(ed<9.5)&(X>L-34); m.c[k]=ZW; lichten(v,19.4,11,15,h=2.8)
-        v.voor((v.ZF>8.5)&(v.ZF<17.5)&(v.YF<9.4),D4); v.voor((v.ZF>10)&(v.ZF<14)&(v.YF<3.4),GR3); v.voor((v.ZF<8),D3,d=4); v.voor((v.ZF>19.6)&(v.ZF<21.4)&(v.YF<3.2),D3,d=1); q=(X>L-5)&(Y<2.2)&(Z>9.5)&(Z<13); m.o[q]=1; m.c[q]=GR2
-    eind_wand(m,v,kop); return m.prep()
+        VX=L-60; F,H=v.YF,v.ZF
+        if oud_: m.c[m.o&(X>L-46)&(X<fr+1)&(Z>39)]=GEEL
+        k=m.o&(X>L-46)&(X<L-34)&(Z>44)&(Y>4)&(Y<12)&((Y.astype(int)%3)==0); m.c[k]=D2                      # roosters boven de voorruit
+        # cabinedeur en zijruit
+        v.band(190,198.4,10.5,39,D4 if oud_ else (12,36,110),d=2); v.band(191,197.4,11.4,38.2,K if oud_ else GEEL,d=2); v.zij((v.X>191)&(v.X<197.4)&(v.Z>28)&(v.Z<38.2),K,d=2); v.raam(192.2,196.4,27,36.6,rand=D3)
+        p=lambda o:(v.X>200+o)&(v.Z>28+o*.8)&(v.Z<41-o)&(v.Z<54-(v.X-200)*.72-o); 
+        if oud_: v.zij(p(0),ZW,maxy=11.5); v.zij(p(1.3),v.ruis(),maxy=9)
+        else:      # klein driehoekig raam met blauw eromheen
+            v.zij(p(-1),BL,maxy=9); v.zij(p(1)&(v.Z>30.4),ZW,maxy=4.6); v.zij(p(2.2)&(v.Z>31.6),v.ruis(),maxy=4.6)
+        # voorruit; onderrand zakt naar het midden, zoals op de foto van 3203
+        r_=(16.6 if oud_ else 14.6)-(H-25)*.10; on=26.2-3.4*np.exp(-(F/9)**2); v.voor((H>on)&(H<44.6)&(F<r_),ZW,vanaf=VX); v.voor((H>on+2.6)&(H<41)&(F<r_-1.8),RUIT,vanaf=VX); v.voor((H>38)&(H<40.2)&(F<10.5),(110,130,156),vanaf=VX); v.voor((H>41.4)&(H<43.4)&(F<7),(236,170,30),vanaf=VX)
+        v.voor((H>45.2)&(F<3.4),ZW,vanaf=VX,d=2); v.voor((H>45.8)&(F<2),LAMP,vanaf=VX,d=2)
+        # koplampen in donkere druppels
+        k=m.o&(Y>9)&(Z>17.4-(Y<12)*0)&(Z<24.4)&(X>fr-4)&(X>L-24)&(((Y-14.5)/6.4)**2+((Z-20.8-(Y-14.5)*.12)/3.6)**2<1); m.c[k]=ZW; lichten(v,19.6,11.6,15,h=2.8)
+        v.voor((H>7.5)&(H<17)&(F<9.6),D4); v.voor((H>10)&(H<14.4)&(F<3.6),GR3); v.voor((H<7),D3,d=4); q=(X>L-5)&(Y<2.2)&(Z>10)&(Z<13.6); m.o[q]=1; m.c[q]=GR2
+        v.voor((H>18.8)&(H<20.6)&(F<3.4),D3 if oud_ else BL,d=1,vanaf=VX)
+        if oud_: v.tekst('NS',201,17,D4)
+    elif oud_: v.tekst('NS',{'mid':84,'ein':106}.get(deel,118),12,D3)
+    eind_wand(m,v,kop)
+    # draaistellen (na de eindwand, zodat het raam van het jakobsdraaistel doorloopt naar de volgende bak): asafstand 2,7 m onder de overgangen, 2,4 m bij de gewone; motordraaistellen lichter
+    b_='BR_460_middle_ODEG'; mot=lambda c:np.clip(c*1.3+8,0,235)
+    def jakobs(hoog):
+        plak(m,b_,30,54,0,10,L-24 if hoog else 0,spiegel=hoog); e=(L-X) if hoog else X
+        q=(e<9)&(Y>15.4)&(Y<18.6)&(Z>4.4)&(Z<7.6); m.o[q]=1; m.c[q]=D1; q=(e<4)&(Y>14.6)&(Y<17.6)&(Z>7.4)&(Z<10); m.o[q]=1; m.c[q]=GR3
+    if kop: jakobs(False); plak(m,b_,10,54,0,10,154,spiegel=True,kl=mot)
+    elif deling: jakobs(True); plak(m,b_,10,54,0,10,10,kl=None if panto else mot)      # C2 heeft hier een loopdraaistel
+    else: jakobs(False); jakobs(True)
+    return m.prep()
 
 def ns1600(laad=False):
     """'neus-cassé'-kast op het onderstel en met de stroomafnemers van de TRAXX"""

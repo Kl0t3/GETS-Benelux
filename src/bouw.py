@@ -5,7 +5,7 @@ import numpy as np,subprocess; from PIL import Image
 HIER=os.path.abspath('.').replace('\\','/'); GOR=os.environ.get('GORENDER','renderobject.exe'); VOX='../Voxels'; os.makedirs(VOX,exist_ok=True)
 G='../gfx'; os.makedirs(G,exist_ok=True); os.makedirs('../lang',exist_ok=True)
 SETS=dict(virm_kop=('virm','kop',0),virm_mid=('virm','mid',0),virm_pan=('virm','mid',1),icm_kop=('icm','kop',0),icm_mid=('icm','mid',0),icm_pan=('icm','mid',1),sng_kop=('sng','kop',1),sng_mid=('sng','mid',0),
- icng_kop=('icng','kop',1),icng_mid=('icng','mid',0),icn2_kop=('icng','kop',1,2),icn2_mid=('icng','mid',0,2),am08_kop=('am08','kop',None),am08_mid=('am08','mid',None),kiss_kop=('kiss','kop',None),kiss_mid=('kiss','mid',None),
+ icng_kop=('icng','kop',0),icng_mid=('icng','mid',0),icng_pan=('icng','mid',1),icng_ein=('icng','ein',0),icng_twd=('icng','twd',0),icng_c2=('icng','twd',1),icn2_kop=('icng','kop',0,2),icn2_mid=('icng','mid',0,2),icn2_pan=('icng','mid',1,2),icn2_ein=('icng','ein',0,2),icn2_twd=('icng','twd',0,2),icn2_c2=('icng','twd',1,2),am08_kop=('am08','kop',None),am08_mid=('am08','mid',None),kiss_kop=('kiss','kop',None),kiss_mid=('kiss','mid',None),
  ns1600=('ns1600',),ns6400=('huifloc','ns6400'),hld77=('huifloc','hld77'),hle28=('traxx','nmbs'),cfl4000=('traxx','cfl'))
 SETS.update(mat24_kop=('mat24','kop',0),mat24_pan=('mat24','kop',1),mat24_mid=('mat24','mid',0),mat34_kop=('mat34','kop',None),mat34_mid=('mat34','mid',None),mat36_kop=('mat36','kop',0),mat36_pan=('mat36','mid',1),
  de2_kop=('de2','kop',None),mat54_kop=('mat54','kop',0),mat54_mid=('mat54','mid',0),mat54_pan=('mat54','mid',1),mat64_kop=('mat64','kop',0),mat64_pan=('mat64','kop',1),am35_kop=('am35','kop',0),am35_pan=('am35','kop',1),am35_mid=('am35','mid',0),
@@ -45,7 +45,7 @@ def sprites(n):
     from voxuit import schrijf
     for st in standen(n):
         fn=f'{VOX}/{n}_{st}.vox'; schrijf(maak(n,st),fn)
-        r=subprocess.run([GOR,'-overwrite','-m',HIER+'/brets/manifest.json','-palette',HIER+('/palet_turquoise.json' if n=='hle28' else '/palet_cfl.json' if n in('cfl1800','cfl3600') else '/palet_hld55.json' if n=='hld55' else '/palet_type12.json' if n in('nm12','tt12') else '/palet_nsgroen.json' if n.startswith(('mat6g','mat54')) else '/palet_nsblauw.json' if n.startswith('icm') else '/brets/ttd_palette.json'),'-s','1,2,4','-o',f'{HIER}/{G}/{n}_{st}',f'{HIER}/{fn}'],capture_output=True,text=True); assert r.returncode==0,r.stderr
+        r=subprocess.run([GOR,'-overwrite','-m',HIER+'/brets/manifest.json','-palette',HIER+('/palet_turquoise.json' if n=='hle28' else '/palet_cfl.json' if n in('cfl1800','cfl3600') else '/palet_hld55.json' if n=='hld55' else '/palet_type12.json' if n in('nm12','tt12') else '/palet_nsgroen.json' if n.startswith(('mat6g','mat54')) else '/palet_nsblauw.json' if n.startswith('icm') else '/brets/ttd_palette.json'),'-s','1,2,4','-o',os.path.abspath(f'{G}/{n}_{st}').replace('\\','/'),f'{HIER}/{fn}'],capture_output=True,text=True); assert r.returncode==0,r.stderr
         rustig(f'{G}/{n}_{st}_1x_8bpp.png')
 # id, naam, dienst, km/h, pk, ton, plaatsen, trekkracht-coeff, lengte-delen, samenstelling (~ = omgedraaid), soort
 T=[l.split('|') for l in '''virm4|NS VIRM (4 cars)|1994|160|2135|236|391|.22|4,6,4|virm_kop virm_pan virm_mid~ virm_kop~|emu|
@@ -54,8 +54,8 @@ icm3|NS ICM "Koploper" (3 cars)|1983|160|1690|144|226|.22|4,6,4|icm_kop icm_pan 
 icm4|NS ICM "Koploper" (4 cars)|1990|160|2535|192|301|.22|4,6,4|icm_kop icm_pan icm_mid~ icm_kop~|emu|icm3
 sng3|NS SNG Sprinter (3 cars)|2018|160|1287|110|148|.25|4,4,4|sng_kop sng_mid sng_kop~|emu|
 sng4|NS SNG Sprinter (4 cars)|2018|160|1931|138|200|.25|4,4,4|sng_kop sng_mid sng_mid~ sng_kop~|emu|sng3
-icng5|NS ICNG (5 cars)|2023|200|3413|199|258|.22|4,6,4|icng_kop icng_mid icng_mid icng_mid~ icng_kop~|emu|
-icng8|NS ICNG (8 cars)|2023|200|4546|286|417|.22|4,6,4|icng_kop icng_mid icng_mid icng_mid icng_mid~ icng_mid~ icng_mid~ icng_kop~|emu|icng5
+icng5|NS ICNG (5 cars)|2023|200|3413|199|258|.22|4,6,4|icng_kop icng_pan icng_ein icng_c2~ icng_kop~|emu|
+icng8|NS ICNG (8 cars)|2023|200|4546|286|417|.22|4,6,4|icng_kop icng_pan icng_mid icng_twd icng_ein~ icng_mid~ icng_pan~ icng_kop~|emu|icng5
 am08|NMBS/SNCB AM08 "Desiro ML" (3 cars)|2012|160|2950|142|280|.25|4,6,4|am08_kop am08_mid am08_kop~|emu|
 cfl2300|CFL 2300 "KISS" (3 cars)|2014|160|4023|170|284|.25|4,6,4|kiss_kop kiss_pan kiss_kop~|emu|
 ns1600|NS 1600|1981|180|6088|83|0|.32|4,3,4|ns1600|e|
@@ -63,8 +63,8 @@ ns6400|NS 6400|1988|120|1582|82|0|.38|3,3,3|ns6400|d|
 hld77|NMBS/SNCB 77|1999|100|1542|87|0|.34|4,2,4|hld77|d|
 hle28|NMBS/SNCB 28 "Traxx"|2007|140|7510|86|0|.35|4,4,4|hle28|e|
 cfl4000|CFL 4000 "Traxx"|2004|140|7510|84|0|.36|4,4,4|cfl4000|e|
-icng5b|NS ICNG (5 cars, new livery)|2024|200|3413|199|258|.22|4,6,4|icn2_kop icn2_mid icn2_mid icn2_mid~ icn2_kop~|emu|icng5
-icng8b|NS ICNG (8 cars, new livery)|2024|200|4546|286|417|.22|4,6,4|icn2_kop icn2_mid icn2_mid icn2_mid icn2_mid~ icn2_mid~ icn2_mid~ icn2_kop~|emu|icng5
+icng5b|NS ICNG (5 cars, new livery)|2024|200|3413|199|258|.22|4,6,4|icn2_kop icn2_pan icn2_ein icn2_c2~ icn2_kop~|emu|icng5
+icng8b|NS ICNG (8 cars, new livery)|2024|200|4546|286|417|.22|4,6,4|icn2_kop icn2_pan icn2_mid icn2_twd icn2_ein~ icn2_mid~ icn2_pan~ icn2_kop~|emu|icng5
 ns3700|NS 3700 "Jumbo" (steam)|1910|110|1350|115|0|.133|8|ns3700 t3700|s|
 t64|NMBS/SNCB Type 64 (steam)|1925|100|1180|130|0|.144|8|t64 tt64|s|
 t81|NMBS/SNCB Type 81 (steam)|1925|55|1260|115|0|.171|8|t81 tt81|s|
@@ -91,13 +91,14 @@ icmm3|NS ICMm "Koploper" (3 cars, modernised)|2007|160|1690|143|255|.22|4,6,4|ic
 icmm4|NS ICMm "Koploper" (4 cars, modernised)|2010|160|2535|191|340|.22|4,6,4|icmm_kop icmm_pan icmm_mid~ icmm_kop~|emu|icm3
 t64p|NMBS/SNCB Type 64 (steam, Prussian livery)|1919|100|1180|130|0|.144|8|t64p tt64p|s|t64
 t81p|NMBS/SNCB Type 81 (steam, Prussian livery)|1919|55|1260|115|0|.171|8|t81p tt81p|s|t81'''.splitlines()]
-BAKLEN={'am08_mid':(4,7,4),'ns3700':(8,),'t3700':(4,),'t64':(8,),'tt64':(5,),'t81':(7,),'tt81':(4,),'t64p':(8,),'tt64p':(5,),'t81p':(7,),'tt81p':(4,),'ns6300':(4,2,4),'cfl5500':(4,2,4),'tt5500':(5,),'nm12':(8,),'tt12':(5,)}   # GETS-middenbak van de Desiro ML is 246 voxels = 15/8
+BAKLEN={'am08_mid':(4,7,4),**{f'{p}_{d}':q for p in ('icng','icn2') for d,q in dict(mid=(4,3,4),pan=(4,3,4),ein=(4,5,4),twd=(4,5,4),c2=(4,5,4)).items()},'ns3700':(8,),'t3700':(4,),'t64':(8,),'tt64':(5,),'t81':(7,),'tt81':(4,),'t64p':(8,),'tt64p':(5,),'t81p':(7,),'tt81p':(4,),'ns6300':(4,2,4),'cfl5500':(4,2,4),'tt5500':(5,),'nm12':(8,),'tt12':(5,)}   # GETS-middenbak van de Desiro ML is 246 voxels = 15/8
 ECO={}  # per trein [prijs, kosten per jaar, trekkracht, leven, laadsnelheid, GETS-tegenhanger]; gemaakt door kosten.py
 PRIJS1=1171.8750; JAAR1={'ELECTRIC': 14.0633, 'DIESEL': 15.233, 'STEAM': 16.3976}      # pond per kostenfactor zoals het spel die rekent, voor de verschuiving van basecost
 def nml():
     import json
     ECO.update(json.load(open('economie.json')))
-    o=['cargotable { PASS, MAIL, TOUR }','railtypetable { ELRL, RAIL }','grf { grfid: "BNL\\01"; name: string(STR_NAME); desc: string(STR_DESC); url: string(STR_URL); version: 17; min_compatible_version: 3; }',
+    o=['cargotable { PASS, MAIL, TOUR }','railtypetable { ELRL, RAIL }','grf { grfid: "BNL\\01"; name: string(STR_NAME); desc: string(STR_DESC); url: string(STR_URL); version: 18; min_compatible_version: 3; }',
+       'train_width_32_px = 1;','traininfo_y_offset = 2;',      # remise en voertuiglijsten: zelfde breedte en hoogte als GETS, anders schuiven de bakken over elkaar
        # kosteninstellingen van GETS overnemen: aankoop 0-4 (2 = standaard), rijkosten 0-5 (3 = standaard), elke stand is een factor 2; zonder GETS de standaard
        'param[10] = 2; param[11] = 3;','if (grf_current_status("SA\\08\\08") || grf_future_status("SA\\08\\08")) {','  param[10] = param["SA\\08\\08", 1]; param[11] = param["SA\\08\\08", 0];','}',
        'basecost { PR_BUILD_VEHICLE_TRAIN: param[10] - 5; PR_RUNNING_TRAIN_STEAM: param[11] - 5; PR_RUNNING_TRAIN_DIESEL: param[11] - 5; PR_RUNNING_TRAIN_ELECTRIC: param[11] - 5; }']
@@ -142,7 +143,7 @@ def nml():
     visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_{e}, 0, DISABLE_WAGON_POWER);{f' variant_group: {var};' if var else ''} }}
   graphics {{ articulated_part: art_{k}; length: len_{k}; visual_effect_and_powered: ve_{k}; cost_factor: return {cf}; running_cost_factor: return {rf}; purchase: koop_{k}; default: gfx_{k}; }}
 }}''')
-    open('../benelux.nml','w').write('\n'.join(o)); open('../lang/english.lng','w').write('\n'.join(L).replace('{TITLE}','Benelux Add-on for GETS 0.17')+'\n')
+    open('../benelux.nml','w').write('\n'.join(o)); open('../lang/english.lng','w').write('\n'.join(L).replace('{TITLE}','Benelux Add-on for GETS 0.18')+'\n')
     Image.fromarray(np.zeros((4,4),np.uint8),'P').save(f'{G}/leeg.png'); e=Image.open(f'{G}/leeg.png'); pal8(Image.new('RGBA',(4,4),(0,0,0,0))).save(f'{G}/leeg.png')
 def koop():
     """aankoopplaatje: kopbak/loc van opzij, zoals het spel die in de lijst toont"""

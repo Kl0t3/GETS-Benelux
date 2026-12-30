@@ -1,6 +1,8 @@
 cargotable { PASS, MAIL, TOUR }
 railtypetable { ELRL, RAIL }
-grf { grfid: "BNL\01"; name: string(STR_NAME); desc: string(STR_DESC); url: string(STR_URL); version: 17; min_compatible_version: 3; }
+grf { grfid: "BNL\01"; name: string(STR_NAME); desc: string(STR_DESC); url: string(STR_URL); version: 18; min_compatible_version: 3; }
+train_width_32_px = 1;
+traininfo_y_offset = 2;
 param[10] = 2; param[11] = 3;
 if (grf_current_status("SA\08\08") || grf_future_status("SA\08\08")) {
   param[10] = param["SA\08\08", 1]; param[11] = param["SA\08\08", 0];
@@ -106,6 +108,16 @@ template tr4_1x() {
   [60,0,62,17,-39,-13]
   [130,0,36,31,-18,-20]
 }
+template tr5_1x() {
+  [174,0,8,45,-3,-34]
+  [190,0,36,31,-15,-20]
+  [234,0,62,17,-21,-13]
+  [304,0,36,31,-9,-15]
+  [0,0,8,45,-3,-24]
+  [16,0,36,31,-25,-15]
+  [60,0,62,17,-41,-13]
+  [130,0,36,31,-19,-20]
+}
 template t0_2x() {
   [0,0,16,90,-6,-58]
   [32,0,72,62,-40,-36]
@@ -206,6 +218,16 @@ template tr4_2x() {
   [120,0,124,34,-78,-26]
   [260,0,72,62,-36,-40]
 }
+template tr5_2x() {
+  [348,0,16,90,-6,-68]
+  [380,0,72,62,-30,-41]
+  [468,0,124,34,-42,-26]
+  [608,0,72,62,-18,-31]
+  [0,0,16,90,-6,-48]
+  [32,0,72,62,-50,-31]
+  [120,0,124,34,-82,-26]
+  [260,0,72,62,-38,-41]
+}
 template t0_4x() {
   [0,0,32,180,-12,-116]
   [64,0,144,124,-80,-72]
@@ -305,6 +327,16 @@ template tr4_4x() {
   [64,0,144,124,-96,-64]
   [240,0,248,68,-156,-52]
   [520,0,144,124,-72,-80]
+}
+template tr5_4x() {
+  [696,0,32,180,-12,-136]
+  [760,0,144,124,-60,-82]
+  [936,0,248,68,-84,-52]
+  [1216,0,144,124,-36,-62]
+  [0,0,32,180,-12,-96]
+  [64,0,144,124,-100,-62]
+  [240,0,248,68,-164,-52]
+  [520,0,144,124,-76,-82]
 }
 spriteset(s_am08_kop_0, "gfx/am08_kop_0_1x_8bpp.png") { t2_1x() }
 alternative_sprites(s_am08_kop_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/am08_kop_0_1x_32bpp.png") { t2_1x() }
@@ -504,6 +536,33 @@ alternative_sprites(s_icmm_pan_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icmm_
 alternative_sprites(s_icmm_pan_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icmm_pan_1_2x_32bpp.png") { t2_2x() }
 alternative_sprites(s_icmm_pan_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icmm_pan_1_4x_32bpp.png") { t2_4x() }
 spritegroup g_icmm_pan { loaded: [s_icmm_pan_0]; loading: [s_icmm_pan_1]; }
+spriteset(s_icn2_c2r_0, "gfx/icn2_c2_0_1x_8bpp.png") { tr3_1x() }
+alternative_sprites(s_icn2_c2r_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_c2_0_1x_32bpp.png") { tr3_1x() }
+alternative_sprites(s_icn2_c2r_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_c2_0_2x_32bpp.png") { tr3_2x() }
+alternative_sprites(s_icn2_c2r_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_c2_0_4x_32bpp.png") { tr3_4x() }
+spriteset(s_icn2_c2r_1, "gfx/icn2_c2_1_1x_8bpp.png") { tr3_1x() }
+alternative_sprites(s_icn2_c2r_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_c2_1_1x_32bpp.png") { tr3_1x() }
+alternative_sprites(s_icn2_c2r_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_c2_1_2x_32bpp.png") { tr3_2x() }
+alternative_sprites(s_icn2_c2r_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_c2_1_4x_32bpp.png") { tr3_4x() }
+spritegroup g_icn2_c2r { loaded: [s_icn2_c2r_0]; loading: [s_icn2_c2r_1]; }
+spriteset(s_icn2_ein_0, "gfx/icn2_ein_0_1x_8bpp.png") { t3_1x() }
+alternative_sprites(s_icn2_ein_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_ein_0_1x_32bpp.png") { t3_1x() }
+alternative_sprites(s_icn2_ein_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_ein_0_2x_32bpp.png") { t3_2x() }
+alternative_sprites(s_icn2_ein_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_ein_0_4x_32bpp.png") { t3_4x() }
+spriteset(s_icn2_ein_1, "gfx/icn2_ein_1_1x_8bpp.png") { t3_1x() }
+alternative_sprites(s_icn2_ein_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_ein_1_1x_32bpp.png") { t3_1x() }
+alternative_sprites(s_icn2_ein_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_ein_1_2x_32bpp.png") { t3_2x() }
+alternative_sprites(s_icn2_ein_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_ein_1_4x_32bpp.png") { t3_4x() }
+spritegroup g_icn2_ein { loaded: [s_icn2_ein_0]; loading: [s_icn2_ein_1]; }
+spriteset(s_icn2_einr_0, "gfx/icn2_ein_0_1x_8bpp.png") { tr3_1x() }
+alternative_sprites(s_icn2_einr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_ein_0_1x_32bpp.png") { tr3_1x() }
+alternative_sprites(s_icn2_einr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_ein_0_2x_32bpp.png") { tr3_2x() }
+alternative_sprites(s_icn2_einr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_ein_0_4x_32bpp.png") { tr3_4x() }
+spriteset(s_icn2_einr_1, "gfx/icn2_ein_1_1x_8bpp.png") { tr3_1x() }
+alternative_sprites(s_icn2_einr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_ein_1_1x_32bpp.png") { tr3_1x() }
+alternative_sprites(s_icn2_einr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_ein_1_2x_32bpp.png") { tr3_2x() }
+alternative_sprites(s_icn2_einr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_ein_1_4x_32bpp.png") { tr3_4x() }
+spritegroup g_icn2_einr { loaded: [s_icn2_einr_0]; loading: [s_icn2_einr_1]; }
 spriteset(s_icn2_kop_0, "gfx/icn2_kop_0_1x_8bpp.png") { t2_1x() }
 alternative_sprites(s_icn2_kop_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_kop_0_1x_32bpp.png") { t2_1x() }
 alternative_sprites(s_icn2_kop_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_kop_0_2x_32bpp.png") { t2_2x() }
@@ -522,24 +581,78 @@ alternative_sprites(s_icn2_kopr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2
 alternative_sprites(s_icn2_kopr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_kop_1_2x_32bpp.png") { tr2_2x() }
 alternative_sprites(s_icn2_kopr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_kop_1_4x_32bpp.png") { tr2_4x() }
 spritegroup g_icn2_kopr { loaded: [s_icn2_kopr_0]; loading: [s_icn2_kopr_1]; }
-spriteset(s_icn2_mid_0, "gfx/icn2_mid_0_1x_8bpp.png") { t2_1x() }
-alternative_sprites(s_icn2_mid_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_mid_0_1x_32bpp.png") { t2_1x() }
-alternative_sprites(s_icn2_mid_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_mid_0_2x_32bpp.png") { t2_2x() }
-alternative_sprites(s_icn2_mid_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_mid_0_4x_32bpp.png") { t2_4x() }
-spriteset(s_icn2_mid_1, "gfx/icn2_mid_1_1x_8bpp.png") { t2_1x() }
-alternative_sprites(s_icn2_mid_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_mid_1_1x_32bpp.png") { t2_1x() }
-alternative_sprites(s_icn2_mid_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_mid_1_2x_32bpp.png") { t2_2x() }
-alternative_sprites(s_icn2_mid_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_mid_1_4x_32bpp.png") { t2_4x() }
+spriteset(s_icn2_mid_0, "gfx/icn2_mid_0_1x_8bpp.png") { t5_1x() }
+alternative_sprites(s_icn2_mid_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_mid_0_1x_32bpp.png") { t5_1x() }
+alternative_sprites(s_icn2_mid_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_mid_0_2x_32bpp.png") { t5_2x() }
+alternative_sprites(s_icn2_mid_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_mid_0_4x_32bpp.png") { t5_4x() }
+spriteset(s_icn2_mid_1, "gfx/icn2_mid_1_1x_8bpp.png") { t5_1x() }
+alternative_sprites(s_icn2_mid_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_mid_1_1x_32bpp.png") { t5_1x() }
+alternative_sprites(s_icn2_mid_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_mid_1_2x_32bpp.png") { t5_2x() }
+alternative_sprites(s_icn2_mid_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_mid_1_4x_32bpp.png") { t5_4x() }
 spritegroup g_icn2_mid { loaded: [s_icn2_mid_0]; loading: [s_icn2_mid_1]; }
-spriteset(s_icn2_midr_0, "gfx/icn2_mid_0_1x_8bpp.png") { tr2_1x() }
-alternative_sprites(s_icn2_midr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_mid_0_1x_32bpp.png") { tr2_1x() }
-alternative_sprites(s_icn2_midr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_mid_0_2x_32bpp.png") { tr2_2x() }
-alternative_sprites(s_icn2_midr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_mid_0_4x_32bpp.png") { tr2_4x() }
-spriteset(s_icn2_midr_1, "gfx/icn2_mid_1_1x_8bpp.png") { tr2_1x() }
-alternative_sprites(s_icn2_midr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_mid_1_1x_32bpp.png") { tr2_1x() }
-alternative_sprites(s_icn2_midr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_mid_1_2x_32bpp.png") { tr2_2x() }
-alternative_sprites(s_icn2_midr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_mid_1_4x_32bpp.png") { tr2_4x() }
+spriteset(s_icn2_midr_0, "gfx/icn2_mid_0_1x_8bpp.png") { tr5_1x() }
+alternative_sprites(s_icn2_midr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_mid_0_1x_32bpp.png") { tr5_1x() }
+alternative_sprites(s_icn2_midr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_mid_0_2x_32bpp.png") { tr5_2x() }
+alternative_sprites(s_icn2_midr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_mid_0_4x_32bpp.png") { tr5_4x() }
+spriteset(s_icn2_midr_1, "gfx/icn2_mid_1_1x_8bpp.png") { tr5_1x() }
+alternative_sprites(s_icn2_midr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_mid_1_1x_32bpp.png") { tr5_1x() }
+alternative_sprites(s_icn2_midr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_mid_1_2x_32bpp.png") { tr5_2x() }
+alternative_sprites(s_icn2_midr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_mid_1_4x_32bpp.png") { tr5_4x() }
 spritegroup g_icn2_midr { loaded: [s_icn2_midr_0]; loading: [s_icn2_midr_1]; }
+spriteset(s_icn2_pan_0, "gfx/icn2_pan_0_1x_8bpp.png") { t5_1x() }
+alternative_sprites(s_icn2_pan_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_pan_0_1x_32bpp.png") { t5_1x() }
+alternative_sprites(s_icn2_pan_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_pan_0_2x_32bpp.png") { t5_2x() }
+alternative_sprites(s_icn2_pan_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_pan_0_4x_32bpp.png") { t5_4x() }
+spriteset(s_icn2_pan_1, "gfx/icn2_pan_1_1x_8bpp.png") { t5_1x() }
+alternative_sprites(s_icn2_pan_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_pan_1_1x_32bpp.png") { t5_1x() }
+alternative_sprites(s_icn2_pan_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_pan_1_2x_32bpp.png") { t5_2x() }
+alternative_sprites(s_icn2_pan_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_pan_1_4x_32bpp.png") { t5_4x() }
+spritegroup g_icn2_pan { loaded: [s_icn2_pan_0]; loading: [s_icn2_pan_1]; }
+spriteset(s_icn2_panr_0, "gfx/icn2_pan_0_1x_8bpp.png") { tr5_1x() }
+alternative_sprites(s_icn2_panr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_pan_0_1x_32bpp.png") { tr5_1x() }
+alternative_sprites(s_icn2_panr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_pan_0_2x_32bpp.png") { tr5_2x() }
+alternative_sprites(s_icn2_panr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_pan_0_4x_32bpp.png") { tr5_4x() }
+spriteset(s_icn2_panr_1, "gfx/icn2_pan_1_1x_8bpp.png") { tr5_1x() }
+alternative_sprites(s_icn2_panr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_pan_1_1x_32bpp.png") { tr5_1x() }
+alternative_sprites(s_icn2_panr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_pan_1_2x_32bpp.png") { tr5_2x() }
+alternative_sprites(s_icn2_panr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_pan_1_4x_32bpp.png") { tr5_4x() }
+spritegroup g_icn2_panr { loaded: [s_icn2_panr_0]; loading: [s_icn2_panr_1]; }
+spriteset(s_icn2_twd_0, "gfx/icn2_twd_0_1x_8bpp.png") { t3_1x() }
+alternative_sprites(s_icn2_twd_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_twd_0_1x_32bpp.png") { t3_1x() }
+alternative_sprites(s_icn2_twd_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_twd_0_2x_32bpp.png") { t3_2x() }
+alternative_sprites(s_icn2_twd_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_twd_0_4x_32bpp.png") { t3_4x() }
+spriteset(s_icn2_twd_1, "gfx/icn2_twd_1_1x_8bpp.png") { t3_1x() }
+alternative_sprites(s_icn2_twd_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icn2_twd_1_1x_32bpp.png") { t3_1x() }
+alternative_sprites(s_icn2_twd_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icn2_twd_1_2x_32bpp.png") { t3_2x() }
+alternative_sprites(s_icn2_twd_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icn2_twd_1_4x_32bpp.png") { t3_4x() }
+spritegroup g_icn2_twd { loaded: [s_icn2_twd_0]; loading: [s_icn2_twd_1]; }
+spriteset(s_icng_c2r_0, "gfx/icng_c2_0_1x_8bpp.png") { tr3_1x() }
+alternative_sprites(s_icng_c2r_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_c2_0_1x_32bpp.png") { tr3_1x() }
+alternative_sprites(s_icng_c2r_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_c2_0_2x_32bpp.png") { tr3_2x() }
+alternative_sprites(s_icng_c2r_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_c2_0_4x_32bpp.png") { tr3_4x() }
+spriteset(s_icng_c2r_1, "gfx/icng_c2_1_1x_8bpp.png") { tr3_1x() }
+alternative_sprites(s_icng_c2r_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_c2_1_1x_32bpp.png") { tr3_1x() }
+alternative_sprites(s_icng_c2r_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_c2_1_2x_32bpp.png") { tr3_2x() }
+alternative_sprites(s_icng_c2r_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_c2_1_4x_32bpp.png") { tr3_4x() }
+spritegroup g_icng_c2r { loaded: [s_icng_c2r_0]; loading: [s_icng_c2r_1]; }
+spriteset(s_icng_ein_0, "gfx/icng_ein_0_1x_8bpp.png") { t3_1x() }
+alternative_sprites(s_icng_ein_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_ein_0_1x_32bpp.png") { t3_1x() }
+alternative_sprites(s_icng_ein_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_ein_0_2x_32bpp.png") { t3_2x() }
+alternative_sprites(s_icng_ein_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_ein_0_4x_32bpp.png") { t3_4x() }
+spriteset(s_icng_ein_1, "gfx/icng_ein_1_1x_8bpp.png") { t3_1x() }
+alternative_sprites(s_icng_ein_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_ein_1_1x_32bpp.png") { t3_1x() }
+alternative_sprites(s_icng_ein_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_ein_1_2x_32bpp.png") { t3_2x() }
+alternative_sprites(s_icng_ein_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_ein_1_4x_32bpp.png") { t3_4x() }
+spritegroup g_icng_ein { loaded: [s_icng_ein_0]; loading: [s_icng_ein_1]; }
+spriteset(s_icng_einr_0, "gfx/icng_ein_0_1x_8bpp.png") { tr3_1x() }
+alternative_sprites(s_icng_einr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_ein_0_1x_32bpp.png") { tr3_1x() }
+alternative_sprites(s_icng_einr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_ein_0_2x_32bpp.png") { tr3_2x() }
+alternative_sprites(s_icng_einr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_ein_0_4x_32bpp.png") { tr3_4x() }
+spriteset(s_icng_einr_1, "gfx/icng_ein_1_1x_8bpp.png") { tr3_1x() }
+alternative_sprites(s_icng_einr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_ein_1_1x_32bpp.png") { tr3_1x() }
+alternative_sprites(s_icng_einr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_ein_1_2x_32bpp.png") { tr3_2x() }
+alternative_sprites(s_icng_einr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_ein_1_4x_32bpp.png") { tr3_4x() }
+spritegroup g_icng_einr { loaded: [s_icng_einr_0]; loading: [s_icng_einr_1]; }
 spriteset(s_icng_kop_0, "gfx/icng_kop_0_1x_8bpp.png") { t2_1x() }
 alternative_sprites(s_icng_kop_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_kop_0_1x_32bpp.png") { t2_1x() }
 alternative_sprites(s_icng_kop_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_kop_0_2x_32bpp.png") { t2_2x() }
@@ -558,24 +671,51 @@ alternative_sprites(s_icng_kopr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng
 alternative_sprites(s_icng_kopr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_kop_1_2x_32bpp.png") { tr2_2x() }
 alternative_sprites(s_icng_kopr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_kop_1_4x_32bpp.png") { tr2_4x() }
 spritegroup g_icng_kopr { loaded: [s_icng_kopr_0]; loading: [s_icng_kopr_1]; }
-spriteset(s_icng_mid_0, "gfx/icng_mid_0_1x_8bpp.png") { t2_1x() }
-alternative_sprites(s_icng_mid_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_mid_0_1x_32bpp.png") { t2_1x() }
-alternative_sprites(s_icng_mid_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_mid_0_2x_32bpp.png") { t2_2x() }
-alternative_sprites(s_icng_mid_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_mid_0_4x_32bpp.png") { t2_4x() }
-spriteset(s_icng_mid_1, "gfx/icng_mid_1_1x_8bpp.png") { t2_1x() }
-alternative_sprites(s_icng_mid_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_mid_1_1x_32bpp.png") { t2_1x() }
-alternative_sprites(s_icng_mid_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_mid_1_2x_32bpp.png") { t2_2x() }
-alternative_sprites(s_icng_mid_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_mid_1_4x_32bpp.png") { t2_4x() }
+spriteset(s_icng_mid_0, "gfx/icng_mid_0_1x_8bpp.png") { t5_1x() }
+alternative_sprites(s_icng_mid_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_mid_0_1x_32bpp.png") { t5_1x() }
+alternative_sprites(s_icng_mid_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_mid_0_2x_32bpp.png") { t5_2x() }
+alternative_sprites(s_icng_mid_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_mid_0_4x_32bpp.png") { t5_4x() }
+spriteset(s_icng_mid_1, "gfx/icng_mid_1_1x_8bpp.png") { t5_1x() }
+alternative_sprites(s_icng_mid_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_mid_1_1x_32bpp.png") { t5_1x() }
+alternative_sprites(s_icng_mid_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_mid_1_2x_32bpp.png") { t5_2x() }
+alternative_sprites(s_icng_mid_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_mid_1_4x_32bpp.png") { t5_4x() }
 spritegroup g_icng_mid { loaded: [s_icng_mid_0]; loading: [s_icng_mid_1]; }
-spriteset(s_icng_midr_0, "gfx/icng_mid_0_1x_8bpp.png") { tr2_1x() }
-alternative_sprites(s_icng_midr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_mid_0_1x_32bpp.png") { tr2_1x() }
-alternative_sprites(s_icng_midr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_mid_0_2x_32bpp.png") { tr2_2x() }
-alternative_sprites(s_icng_midr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_mid_0_4x_32bpp.png") { tr2_4x() }
-spriteset(s_icng_midr_1, "gfx/icng_mid_1_1x_8bpp.png") { tr2_1x() }
-alternative_sprites(s_icng_midr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_mid_1_1x_32bpp.png") { tr2_1x() }
-alternative_sprites(s_icng_midr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_mid_1_2x_32bpp.png") { tr2_2x() }
-alternative_sprites(s_icng_midr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_mid_1_4x_32bpp.png") { tr2_4x() }
+spriteset(s_icng_midr_0, "gfx/icng_mid_0_1x_8bpp.png") { tr5_1x() }
+alternative_sprites(s_icng_midr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_mid_0_1x_32bpp.png") { tr5_1x() }
+alternative_sprites(s_icng_midr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_mid_0_2x_32bpp.png") { tr5_2x() }
+alternative_sprites(s_icng_midr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_mid_0_4x_32bpp.png") { tr5_4x() }
+spriteset(s_icng_midr_1, "gfx/icng_mid_1_1x_8bpp.png") { tr5_1x() }
+alternative_sprites(s_icng_midr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_mid_1_1x_32bpp.png") { tr5_1x() }
+alternative_sprites(s_icng_midr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_mid_1_2x_32bpp.png") { tr5_2x() }
+alternative_sprites(s_icng_midr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_mid_1_4x_32bpp.png") { tr5_4x() }
 spritegroup g_icng_midr { loaded: [s_icng_midr_0]; loading: [s_icng_midr_1]; }
+spriteset(s_icng_pan_0, "gfx/icng_pan_0_1x_8bpp.png") { t5_1x() }
+alternative_sprites(s_icng_pan_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_pan_0_1x_32bpp.png") { t5_1x() }
+alternative_sprites(s_icng_pan_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_pan_0_2x_32bpp.png") { t5_2x() }
+alternative_sprites(s_icng_pan_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_pan_0_4x_32bpp.png") { t5_4x() }
+spriteset(s_icng_pan_1, "gfx/icng_pan_1_1x_8bpp.png") { t5_1x() }
+alternative_sprites(s_icng_pan_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_pan_1_1x_32bpp.png") { t5_1x() }
+alternative_sprites(s_icng_pan_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_pan_1_2x_32bpp.png") { t5_2x() }
+alternative_sprites(s_icng_pan_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_pan_1_4x_32bpp.png") { t5_4x() }
+spritegroup g_icng_pan { loaded: [s_icng_pan_0]; loading: [s_icng_pan_1]; }
+spriteset(s_icng_panr_0, "gfx/icng_pan_0_1x_8bpp.png") { tr5_1x() }
+alternative_sprites(s_icng_panr_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_pan_0_1x_32bpp.png") { tr5_1x() }
+alternative_sprites(s_icng_panr_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_pan_0_2x_32bpp.png") { tr5_2x() }
+alternative_sprites(s_icng_panr_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_pan_0_4x_32bpp.png") { tr5_4x() }
+spriteset(s_icng_panr_1, "gfx/icng_pan_1_1x_8bpp.png") { tr5_1x() }
+alternative_sprites(s_icng_panr_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_pan_1_1x_32bpp.png") { tr5_1x() }
+alternative_sprites(s_icng_panr_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_pan_1_2x_32bpp.png") { tr5_2x() }
+alternative_sprites(s_icng_panr_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_pan_1_4x_32bpp.png") { tr5_4x() }
+spritegroup g_icng_panr { loaded: [s_icng_panr_0]; loading: [s_icng_panr_1]; }
+spriteset(s_icng_twd_0, "gfx/icng_twd_0_1x_8bpp.png") { t3_1x() }
+alternative_sprites(s_icng_twd_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_twd_0_1x_32bpp.png") { t3_1x() }
+alternative_sprites(s_icng_twd_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_twd_0_2x_32bpp.png") { t3_2x() }
+alternative_sprites(s_icng_twd_0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_twd_0_4x_32bpp.png") { t3_4x() }
+spriteset(s_icng_twd_1, "gfx/icng_twd_1_1x_8bpp.png") { t3_1x() }
+alternative_sprites(s_icng_twd_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/icng_twd_1_1x_32bpp.png") { t3_1x() }
+alternative_sprites(s_icng_twd_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/icng_twd_1_2x_32bpp.png") { t3_2x() }
+alternative_sprites(s_icng_twd_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/icng_twd_1_4x_32bpp.png") { t3_4x() }
+spritegroup g_icng_twd { loaded: [s_icng_twd_0]; loading: [s_icng_twd_1]; }
 spriteset(s_kiss_kop_0, "gfx/kiss_kop_0_1x_8bpp.png") { t2_1x() }
 alternative_sprites(s_kiss_kop_0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/kiss_kop_0_1x_32bpp.png") { t2_1x() }
 alternative_sprites(s_kiss_kop_0, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/kiss_kop_0_2x_32bpp.png") { t2_2x() }
@@ -1165,9 +1305,9 @@ alternative_sprites(koop_icng5, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_ic
 alternative_sprites(koop_icng5, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_icng5_2x_32bpp.png") { [0,0,124,34,-62,-24] }
 alternative_sprites(koop_icng5, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_icng5_4x_32bpp.png") { [0,0,248,68,-124,-48] }
 switch(FEAT_TRAINS, SELF, art_icng5, extra_callback_info1) { 1..14: return icng5; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
-switch(FEAT_TRAINS, SELF, len_icng5, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; 6: return 4; 7: return 6; 8: return 4; 9: return 4; 10: return 6; 11: return 4; 12: return 4; 13: return 6; 14: return 4; return 4; }
-switch(FEAT_TRAINS, SELF, ve_icng5, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
-switch(FEAT_TRAINS, SELF, gfx_icng5, position_in_articulated_veh) { 1: g_icng_kop; 4: g_icng_mid; 7: g_icng_mid; 10: g_icng_midr; 13: g_icng_kopr; s_leeg; }
+switch(FEAT_TRAINS, SELF, len_icng5, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 3; 5: return 4; 6: return 4; 7: return 5; 8: return 4; 9: return 4; 10: return 5; 11: return 4; 12: return 4; 13: return 6; 14: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_icng5, position_in_articulated_veh) { 4: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_icng5, position_in_articulated_veh) { 1: g_icng_kop; 4: g_icng_pan; 7: g_icng_ein; 10: g_icng_c2r; 13: g_icng_kopr; s_leeg; }
 item(FEAT_TRAINS, icng5, 1006) {
   property { name: string(STR_ICNG5); climates_available: ALL_CLIMATES; introduction_date: date(2023,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
     track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 200 km/h; power: 3413 hp; weight: 199 ton; tractive_effort_coefficient: 0.133;
@@ -1181,9 +1321,9 @@ alternative_sprites(koop_icng8, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_ic
 alternative_sprites(koop_icng8, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_icng8_2x_32bpp.png") { [0,0,124,34,-62,-24] }
 alternative_sprites(koop_icng8, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_icng8_4x_32bpp.png") { [0,0,248,68,-124,-48] }
 switch(FEAT_TRAINS, SELF, art_icng8, extra_callback_info1) { 1..23: return icng8; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
-switch(FEAT_TRAINS, SELF, len_icng8, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; 6: return 4; 7: return 6; 8: return 4; 9: return 4; 10: return 6; 11: return 4; 12: return 4; 13: return 6; 14: return 4; 15: return 4; 16: return 6; 17: return 4; 18: return 4; 19: return 6; 20: return 4; 21: return 4; 22: return 6; 23: return 4; return 4; }
-switch(FEAT_TRAINS, SELF, ve_icng8, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
-switch(FEAT_TRAINS, SELF, gfx_icng8, position_in_articulated_veh) { 1: g_icng_kop; 4: g_icng_mid; 7: g_icng_mid; 10: g_icng_mid; 13: g_icng_midr; 16: g_icng_midr; 19: g_icng_midr; 22: g_icng_kopr; s_leeg; }
+switch(FEAT_TRAINS, SELF, len_icng8, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 3; 5: return 4; 6: return 4; 7: return 3; 8: return 4; 9: return 4; 10: return 5; 11: return 4; 12: return 4; 13: return 5; 14: return 4; 15: return 4; 16: return 3; 17: return 4; 18: return 4; 19: return 3; 20: return 4; 21: return 4; 22: return 6; 23: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_icng8, position_in_articulated_veh) { 4: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_icng8, position_in_articulated_veh) { 1: g_icng_kop; 4: g_icng_pan; 7: g_icng_mid; 10: g_icng_twd; 13: g_icng_einr; 16: g_icng_midr; 19: g_icng_panr; 22: g_icng_kopr; s_leeg; }
 item(FEAT_TRAINS, icng8, 1007) {
   property { name: string(STR_ICNG8); climates_available: ALL_CLIMATES; introduction_date: date(2023,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
     track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 200 km/h; power: 4546 hp; weight: 286 ton; tractive_effort_coefficient: 0.133;
@@ -1309,9 +1449,9 @@ alternative_sprites(koop_icng5b, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_i
 alternative_sprites(koop_icng5b, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_icng5b_2x_32bpp.png") { [0,0,124,34,-62,-24] }
 alternative_sprites(koop_icng5b, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_icng5b_4x_32bpp.png") { [0,0,248,68,-124,-48] }
 switch(FEAT_TRAINS, SELF, art_icng5b, extra_callback_info1) { 1..14: return icng5b; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
-switch(FEAT_TRAINS, SELF, len_icng5b, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; 6: return 4; 7: return 6; 8: return 4; 9: return 4; 10: return 6; 11: return 4; 12: return 4; 13: return 6; 14: return 4; return 4; }
-switch(FEAT_TRAINS, SELF, ve_icng5b, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
-switch(FEAT_TRAINS, SELF, gfx_icng5b, position_in_articulated_veh) { 1: g_icn2_kop; 4: g_icn2_mid; 7: g_icn2_mid; 10: g_icn2_midr; 13: g_icn2_kopr; s_leeg; }
+switch(FEAT_TRAINS, SELF, len_icng5b, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 3; 5: return 4; 6: return 4; 7: return 5; 8: return 4; 9: return 4; 10: return 5; 11: return 4; 12: return 4; 13: return 6; 14: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_icng5b, position_in_articulated_veh) { 4: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_icng5b, position_in_articulated_veh) { 1: g_icn2_kop; 4: g_icn2_pan; 7: g_icn2_ein; 10: g_icn2_c2r; 13: g_icn2_kopr; s_leeg; }
 item(FEAT_TRAINS, icng5b, 1015) {
   property { name: string(STR_ICNG5B); climates_available: ALL_CLIMATES; introduction_date: date(2024,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
     track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 200 km/h; power: 3413 hp; weight: 199 ton; tractive_effort_coefficient: 0.133;
@@ -1325,9 +1465,9 @@ alternative_sprites(koop_icng8b, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/koop_i
 alternative_sprites(koop_icng8b, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "gfx/koop_icng8b_2x_32bpp.png") { [0,0,124,34,-62,-24] }
 alternative_sprites(koop_icng8b, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/koop_icng8b_4x_32bpp.png") { [0,0,248,68,-124,-48] }
 switch(FEAT_TRAINS, SELF, art_icng8b, extra_callback_info1) { 1..23: return icng8b; return CB_RESULT_NO_MORE_ARTICULATED_PARTS; }
-switch(FEAT_TRAINS, SELF, len_icng8b, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 6; 5: return 4; 6: return 4; 7: return 6; 8: return 4; 9: return 4; 10: return 6; 11: return 4; 12: return 4; 13: return 6; 14: return 4; 15: return 4; 16: return 6; 17: return 4; 18: return 4; 19: return 6; 20: return 4; 21: return 4; 22: return 6; 23: return 4; return 4; }
-switch(FEAT_TRAINS, SELF, ve_icng8b, position_in_articulated_veh) { 1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
-switch(FEAT_TRAINS, SELF, gfx_icng8b, position_in_articulated_veh) { 1: g_icn2_kop; 4: g_icn2_mid; 7: g_icn2_mid; 10: g_icn2_mid; 13: g_icn2_midr; 16: g_icn2_midr; 19: g_icn2_midr; 22: g_icn2_kopr; s_leeg; }
+switch(FEAT_TRAINS, SELF, len_icng8b, position_in_articulated_veh) { 0: return 4; 1: return 6; 2: return 4; 3: return 4; 4: return 3; 5: return 4; 6: return 4; 7: return 3; 8: return 4; 9: return 4; 10: return 5; 11: return 4; 12: return 4; 13: return 5; 14: return 4; 15: return 4; 16: return 3; 17: return 4; 18: return 4; 19: return 3; 20: return 4; 21: return 4; 22: return 6; 23: return 4; return 4; }
+switch(FEAT_TRAINS, SELF, ve_icng8b, position_in_articulated_veh) { 4: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER); return visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, DISABLE_WAGON_POWER); }
+switch(FEAT_TRAINS, SELF, gfx_icng8b, position_in_articulated_veh) { 1: g_icn2_kop; 4: g_icn2_pan; 7: g_icn2_mid; 10: g_icn2_twd; 13: g_icn2_einr; 16: g_icn2_midr; 19: g_icn2_panr; 22: g_icn2_kopr; s_leeg; }
 item(FEAT_TRAINS, icng8b, 1016) {
   property { name: string(STR_ICNG8B); climates_available: ALL_CLIMATES; introduction_date: date(2024,1,1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 40; reliability_decay: 20;
     track_type: ELRL; engine_class: ENGINE_CLASS_ELECTRIC; speed: 200 km/h; power: 4546 hp; weight: 286 ton; tractive_effort_coefficient: 0.133;
