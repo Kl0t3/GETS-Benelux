@@ -180,6 +180,68 @@ def bnloc(land):
     for x in (70,92,114): q=((X-x)**2+Y**2<30)&(Z>46)&(Z<49.6); m.o[q]=1; m.c[q]=D1; m.c[q&((X-x)**2+Y**2<13)]=D3
     q=(X>50)&(X<58)&(Y<3)&(Z>46)&(Z<50); m.o[q]=1; m.c[q]=D3
     return m.prep()
+def rondneus(land):
+    """NMBS reeks 52 (1955, toen type 202) en CFL 1600 (1955): dezelfde loc van Anglo-Franco-Belge met de ronde neus van General Motors. Vorm en verdeling opgemeten van het zijaanzicht (1 voxel = 1 dm),
+    voorkant naar foto's van 202.020, 1602, 1603 en 1604. A = afstand tot de punt, F = afstand tot het midden, H = hoogte in dm"""
+    nm=land=='nmbs'; L=180; m=Model(L=L); X,Y,Z=grid(m); v=V(m,31 if nm else 32); k=1.14; S=(252,212,0); K,K2,K3=((32,72,44),(16,52,24),(56,96,72)) if nm else (BORD,(64,0,4),(112,16,32)); DKL=(88,92,88) if nm else K
+    h=Z/k; a=np.minimum(X,L-X)-1.5
+    prof=np.interp(h,[3,8,13,14,20,27,31,33,34,35,36.4,39,41,42.4,43,43.6],[2.5,1,0,.6,.9,1.6,2.6,4.2,6.4,10.6,12,13.4,14.6,17,22,40]); y=np.clip(Y/20.2,0,1)
+    plan=np.where(h<34.4,11.5*(1-np.sqrt(np.clip(1-(y*.95)**2,0,1))),9*(1-np.sqrt(np.clip(1-(y*1.0)**2,0,1))))      # de neus is van boven gezien een halve ellips
+    hw=20-glad((h-34.4)/9)**1.7*5.5-np.where((h>34.4)&(a<30),glad((h-34.4)/6)*1.6,0)
+    b=(Y<hw)&(Z>13*k-.6)&(Z<43.4*k-(Y/17)**2.6*4.4)&(a>prof+plan); m.o[b]=1; m.c[b]=K
+    rok=(Y<19.4-np.clip(13-h,0,9)*.25)&(h>3.4+np.clip(a-12,0,30)*.55)&(h<13.4)&(a>prof+plan*.9)&(a<26); m.o[rok]=1; m.c[rok]=K if nm else K; ondervloer(m,14,L-14,10.6,14.6,(52,52,52),18.6)
+    h_=v.Z/k; A=np.minimum(v.X,L-v.X)-1.5; z=lambda q,kl,**o:v.zij(q&(A>8.4),kl,**({'maxy':21}|o))      # niet op de punt: daar schildert de voorkant
+    m.c[m.o&(h>38.4)&(a>20)]=DKL
+    # opzij: banen, ribben, roosters, patrijspoorten, deuren
+    if nm: z((h_>25)&(h_<28),S); z((np.abs(h_-13.7)<.7),(212,168,40)); z((h_>25)&(h_<28)&(A>35)&(A<47),K)
+    else: z((h_>24.6)&(h_<29),S); z((np.abs(h_-22.9)<.7),S); z((np.abs(h_-13.7)<.7),S)
+    for q in (16.6,19,21.2): z((np.abs(h_-q)<.45)&(A>34),K2,d=1)
+    g=(A>37.4)&(h_>30)&(h_<35); z(g,K2); z(g&((v.Z.astype(int)%2)==0),(40,48,44) if nm else (48,12,20),d=1)
+    for x in (51,67,83,97,113,129): z((np.abs(v.X-x)<.6)&(h_>30)&(h_<35),K,d=1)
+    for x in (50,84.5,103.5,129.5): d=(v.X-x)**2+(v.Z-26.6*k)**2; z(d<11,K2); z(d<6.4,GR2); z(d<2.6,(64,64,100))
+    for q in (91,97): z((np.abs(v.X-q)<.55)&(h_>14.4)&(h_<29.6),K2,d=1)
+    dm=(A>25.4)&(A<32.4)&(h_>14.6)&(h_<38); z(dm&((A<26.4)|(A>31.4)|(h_>37)),K2,d=1)
+    for q in (24.6,33.2): z((np.abs(A-q)<.55)&(h_>15)&(h_<33),GR1,d=1)
+    z((A>27.2)&(A<30.8)&(h_>32)&(h_<37.2),(48,52,84)); z((A>17.4+(h_-33)*.35)&(A<24)&(h_>32.4)&(h_<37.4),D4); z((A>18.4+(h_-33)*.35)&(A<23)&(h_>33.2)&(h_<36.6),(48,52,84))
+    for q in (40,62,118): z((np.abs(v.X-q)<2)&(h_>22)&(h_<23.6),K2,d=1)
+    z((A>27)&(A<31)&(h_>17)&(h_<19),D4,d=1); v.tekst('202001' if nm else 'CFL',64 if nm else 88,round(16.6*k),(244,220,176) if nm else S); (v.tekst('1603',107,28,K) if not nm else None)
+    LV=((' ','..#...#..','###.#.###','.#######.','...###...','....#....'))[1:]
+    for ach in (False,True):
+        F,H=v.YF,v.ZF/k; q=lambda c,kl,d=3,vf=26: v.voor(c,kl,d=d,vanaf=L-vf,achter=ach)
+        # voorruiten in een V met een stijl in het midden
+        r=lambda o:(H>33.2+o*.9)&(H<40.6-o*.8-F*.06)&(F>.7+o*.3)&(F<14.6-(H-33)*.42-o); q(r(0),K2,3,34); q(r(.9),(48,52,84),3,34); q(r(2.4)&(F>5)&(F<9),(80,80,116),1,34)
+        if nm:
+            bi=np.interp(H,[13.4,20.5,25,27,28],[2.4,3.8,5.8,8.4,11]); bu=np.interp(H,[13.4,18.6,22.5,24.6,25.4],[4.2,6.4,8.6,11.5,24]); q((H>13.4)&(H<28)&(F>bi)&(F<bu),S); q((H>13)&(H<14.4),(212,168,40)); q((H<13)&(H>3),K)
+            for i,rij in enumerate(LV):
+                for j,ch in enumerate(rij):
+                    if ch=='#': q((np.abs(F-abs(j-4))<.51)&(np.abs(v.ZF-(32*k-i))<.5),S,2)
+        else:
+            bi=np.interp(H,[13.4,20,24,26,29],[1.5,5,7.6,9,11]); bu=np.interp(H,[13.4,18,21.6,24,25],[4.2,6.8,9.6,13,24]); q((H>13.4)&(H<29)&(F>bi)&(F<bu),S)
+            li=np.interp(H,[13.4,19.4,22.4],[6.8,11.6,17]); lu=np.interp(H,[13.4,17.6,20.4],[9,14.6,26]); q((H>13.4)&(H<22.8)&(F>li)&(F<lu),S); z((A<24)&(h_<23.5)&(h_>22-(24-A)*.18),S); q((H>13)&(H<14.4),S)
+        d=(F-13)**2+(v.ZF-20*k)**2; q(d<12 if nm else d<11,K2); q(d<7.4,GR1); q(d<3.4,LAMP)
+        d=F**2+(v.ZF-32.4*k)**2; (q(d<4.6,K2) if not nm else None); (q(d<2.4,LAMP) if not nm else q(F<0,K)); buffers(m,z=13,voor=not ach)
+        if ach: q(F<0,K)
+        w=m.o&(((X>L-2.6) if not ach else (X<2.6)))&(Y<6)&(h>5)&(h<12); m.c[w]=D3
+    if not nm:      # nummer op beide neuzen
+        from verf import FONT
+        for ach in (False,True):
+            xx=m.o.argmax(0) if ach else L-1-m.o[::-1].argmax(0); s_=1 if ach else -1; y0=m.W//2+(-8 if ach else 7)
+            for o,ch in enumerate('1603'):
+                for i,bits in enumerate(FONT[ch]):
+                    for j in range(3):
+                        if bits>>(2-j)&1: jj,zz=y0+s_*(o*4+j),33-i; m.c[xx[jj,zz],jj,zz]=S
+    relief(m,{K:(K2,K3)},licht=.42,donker=.76)
+    for xs in ((16,35.5,55),(L-55,L-35.5,L-16)): draaistel(m,xs,5.7)
+    for x in (28.8,L-28.8):      # opstapladder onder de cabinedeur
+        t=(np.abs(np.abs(X-x)-2.6)<.6)&(Y>18.6)&(Y<20.4)&(h>4.6)&(h<13); m.o[t]=1; m.c[t]=(212,168,40) if nm else GR1; t=(np.abs(X-x)<2.6)&(Y>18.6)&(Y<20.4)&(np.abs(h-5.2)<.5); m.o[t]=1; m.c[t]=(212,168,40) if nm else GR1
+    t=(X>64)&(X<78)&(Y<17.8)&(Z>4.4)&(Z<12); m.o[t]=1; m.c[t]=D3; m.c[t&((X.astype(int)%5)==0)]=D4; t=(X>79)&(X<108)&(Y<18)&(Z>3.4)&(Z<12); m.o[t]=1; m.c[t]=D2; m.c[t&((np.abs(X-93)<.7)|(Z<4.6))]=D4; t=(X>108)&(X<113)&(Y<16)&(Z>6)&(Z<12); m.o[t]=1; m.c[t]=D3
+    # dak: roosters boven de motor, twee koelventilatoren, uitlaten, tyfoons
+    def dakvak(p,q_,w,z2,kl,rib=0): t=(X>p)&(X<q_)&(Y<w)&(Z>46)&(Z<z2); m.o[t]=1; m.c[t]=kl; (m.c.__setitem__(t&(Z>z2-1.4)&((X.astype(int)%rib)==0),D4) if rib else None)
+    dakvak(38,56,11,50.4,(64,64,64),2); dakvak(60,76,9,50,(76,80,76) if nm else K2,0); dakvak(112,140,9.4,50,(76,80,76) if nm else K2,0)
+    for x in (67,121,132): t=((X-x)**2+Y**2<26)&(Z>46)&(Z<51); m.o[t]=1; m.c[t]=D2; m.c[t&((X-x)**2+Y**2<12)]=D4; m.c[t&(((X-x)**2+Y**2)<1.6)]=GR3
+    for x in (86,98): t=(np.abs(X-x)<3)&(Y<3.4)&(Z>46)&(Z<51.4); m.o[t]=1; m.c[t]=(52,52,52); m.c[t&(np.abs(X-x)<1.6)&(Y<2)]=D5
+    for x in (28,L-28): t=(np.abs(X-x)<2.4)&(np.abs(Y-3)<.9)&(Z>46)&(Z<51); m.o[t]=1; m.c[t]=GR2
+    return m.prep()
 def cfl3600():
     """CFL 3600 (1958). Maten van de tekening op rail.lu (15,20 m over de buffers, draaistellen 8,20 m uit elkaar, asafstand 3,20 m, breedte 2,90 m, hoogte 3,695 m); indeling en kleuren naar foto's van 3602, 3609 en 3610"""
     L=148; C=L/2; m=Model(L=L); X,Y,Z=grid(m); v=V(m,26); S=(252,212,0); K,K2,K3=BORD,(64,0,4),(112,16,32); a=np.minimum(X,L-X); c=np.abs(X-C)
@@ -535,7 +597,7 @@ def huifloc(soort):
     for a,b in ((4.4,w*.36),(w*.36+1,w*.64),(w*.64+1,w-4.4)): zz((v.X>c0+a)&(v.X<c0+b)&(v.Z>38)&(v.Z<46),RUIT)
     vr=cab&((X<c0+hel+1.6)|(X>c1-hel-1.6))&(Z>ht-3.4 if B else Z>38)&(Z<46.4)&(Y<17.4); m.c[vr]=D3; m.c[vr&(Y<16.4)&(Y>.8)&(Z>39)&(Z<45.6)]=RUIT; vr=cab&((X<c0+hel+1.6)|(X>c1-hel-1.6))&(Z>30)&(Z<40)&(Y<18.4)&(Y>14.2); m.c[vr]=RUIT
     if B: zz((v.X>c0)&(v.X<c1)&(v.Z>19)&(v.Z<24.4),(0,36,132)); v.tekst('7784',int(c0)+5,27,D2); zz((v.X>c0+9)&(v.X<c0+15)&(v.Z>20.4)&(v.Z<23),WIT,1)
-    else: v.tekst('NS',int(c0)+8,30,D4); v.tekst('6401',int(c0)+5,22,D4)
+    else: v.nslogo(int(c0)+6,29); v.tekst('6401',int(c0)+5,22,D4)
     zz((np.abs(v.X-(c1-3))<.5)&(v.Z>19)&(v.Z<37),D2 if B else GL2,1)
     # huiven: kastdeuren, rode lijn of gele dakrand, roosters bij de radiateur, uitlaat
     in_=lambda a,b:(v.X>a)&(v.X<b)&(v.Z>19)&(v.Z<ht-2.6)

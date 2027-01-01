@@ -8,15 +8,16 @@ One voxel is about 10 cm. A vehicle is made of three articulated parts (tenders 
 
 | Parts | Units | Voxels | Real length | Used for |
 |---|---|---|---|---|
-| 4,7,4 | 15 | 246 | | middle car of the AM08 (GETS model) |
-| 4,6,4 | 14 | 230 | 23 m and more | long coaches, also those of 26 m |
-| 4,5,4 | 13 | 214 | 21.4 m | Mat '34, ICNG cars next to the split in the middle |
-| 4,4,4 | 12 | 198 | 19.8 m | SNG, Traxx |
-| 4,3,4 | 11 | 180 | 18.0 m | NS 1200, NS 1600, SNCB 22, ICNG cars with two Jacobs bogies (184 voxels, so that the bogies join up) |
-| 4,2,4 | 10 | 164 | 16.4 m | SNCB 77, NS 6300 |
+| 4,7,4 | 15 | 246 | 26 m and more | long coaches: VIRM, ICM, SGM, end cars of Mat '64, AM08, AM86, AM96, CFL 2300, 2400 and 2450, M7 (except the motor car), like the GETS n-Wagen, Dosto, BR 445 and ET 30 |
+| 4,6,4 | 14 | 230 | 22 to 26 m | Mat '36, Mat '54, DE2, middle cars of Mat '64, AM35, AM54, AM62, AM75, AM80, MW41, SNCB 43, motor car of the M7, end cars of the FLIRT, like the GETS VT 137 and ET 31 |
+| 4,5,4 | 13 | 214 | 21.4 m | Mat '34, end cars of the SNG, ICNG cars next to the split in the middle |
+| 4,4,4 | 12 | 198 | 19.8 m | Mat '24, Traxx, end cars of the SLT |
+| 4,3,4 | 11 | 180 | 18.0 m | NS 1200, NS 1600, SNCB 22, SNCB 52, CFL 1600, middle cars of the FLIRT, ICNG cars with two Jacobs bogies (184 voxels, so that the bogies join up) |
+| 4,2,4 | 10 | 164 | 16.4 m | SNCB 77, NS 6300, middle cars of the SNG (168 voxels) and the SLT (166 voxels), so that the bogies join up |
 | 3,3,3 | 9 | 148 | 14.8 m | NS 2200, NS 6400, CFL 3600 |
+| 6 | 6 | 98 | 9.8 m | CFL 150 (one part, two axles) |
 
-Long coaches are shortened to 230 voxels, as in GETS. Parts that differ from the rest of the train are listed in `BAKLEN` in `src/bouw.py`.
+Long coaches are shortened a little, as in GETS: 26.4 m becomes 246 voxels. Cars of 246 voxels that were modelled at 230 get 16 extra columns in flat places between the windows (`src/rek.py`); noses, doors and bogies keep their shape. Parts that differ from the rest of the train are listed in `BAKLEN` in `src/bouw.py`.
 
 ## Width and height
 

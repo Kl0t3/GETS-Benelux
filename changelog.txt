@@ -1,5 +1,31 @@
 Benelux Add-on for GETS - changelog
 
+1.0  The big update: 77 variants of 48 trains (0.18 had 43 variants of 31 trains).
+     New trains: NS SGM "Sprinter" (2 and 3 cars, from 1975) and the modernised SGMm (from 2003), NS FLIRT (3 and 4 cars, from 2016)
+     and NS SLT "Sprinter" (4 and 6 cars, from 2009), made from side drawings and photographs. Mat '64 sounds its horn when it departs.
+     Six Belgian multiple units: AM62/66/73 (from 1962), AM75 (1975), AM80 "Break" (1981), AM86 (1988), AM96 (1996) and the
+     diesel MW41 (2001), in 13 versions from NMBS/SNCB green to the modernised grey livery.
+     Belgium and Luxembourg in the fifties: the round-nosed diesels NMBS/SNCB 52 and CFL 1600, the multiple units AM54 (green) and
+     AM56 (stainless steel), the railcar NMBS/SNCB 43 (green, and red and yellow from 1972) and the CFL 150 railbus by Uerdingen.
+     The newest trains: double-deck NMBS/SNCB M7 (4 and 6 cars, from 2021), CFL 2400 (3 cars, 2024) and CFL 2450 (6 cars, 2026).
+     NS SNG redone from side drawings and photographs: right car lengths, doors and windows, cab doors, Jacobs bogies,
+     both pantographs on one middle car, roof with separate equipment boxes, front in the right colours. Real power.
+     NMBS/SNCB AM08 and CFL 2300 redone as own models, from the SNCB and CFL data and photographs: car lengths, doors, windows,
+     fronts, roofs and liveries. Real weight of the AM08 and AM35. CFL 2300 with the green bicycle areas.
+     NS ICM and ICMm "Koploper" redone from photographs: both pantographs on the motor car instead of the middle car, separate
+     second and first class middle cars in the 4-car sets, doors, windows, cab, roof, front and NS logo. Real weight of the ICMm.
+     NS VIRM redone from the NS general plan: doors, windows, roof, front and livery in the right places. The 4-car set is as
+     delivered in 1994, with a pantograph on both driving cars. The 6-car set has both on a middle car and now appears in 2001.
+     New: NS VIRMm (4 and 6 cars, from 2021), the modernised VIRM in the new blue and yellow livery with the large white logo.
+     NS Mat '24, '34, '36, '54 and '64, NS DE2 and SNCB AM35 redone from NS side drawings and archive photographs: doors, windows, noses,
+     skirts and roofs. Pantographs on the right cars: two on both end cars of Mat '54 and AM35, one on both end cars of Mat '24 and '36
+     with a spare one on the middle car of Mat '36, and a pair of single-arm ones on one car of Mat '64. Mat '24 as a real local train of 1924: motor car
+     with baggage room, middle car and third class motor car, in the first cream and green livery. DE2 with its orange bands, baggage doors on Mat '36, '54, '64 and AM35.
+     NS arrow logo instead of the letters NS on the VIRM, ICNG, yellow Mat '64, NS 1600 and NS 6400.
+     Cars of 26 m and more now have the same length as in GETS (15 instead of 14): VIRM, ICM, SGM, Mat '64, AM08, AM86, AM96, CFL 2300 and M7.
+     Updating a running game: send the NS VIRM, ICM, Mat '64 and SNG, SNCB AM08 and CFL 2300 trains (and the ICNG when you come from
+     0.17) to a depot first, their length has changed.
+     Otherwise the game pauses with a warning about an invalid train length. Tested with GETS 0.7.
 0.18 NS ICNG redone from side drawings and photographs: five kinds of middle cars with the right length, doors and bogies
      (Jacobs bogies, and normal bogies at the cabs and at the split in the middle), cab doors, pantographs on the
      middle cars, large NS logo on the new livery. The trains are shorter than in 0.17.

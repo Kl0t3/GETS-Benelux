@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 Voxels/*_[1-9].vox
 *.grf
+# by-products of GoRender that the NML does not use
+gfx/*_mask.png
+gfx/*_2x_8bpp.png
+gfx/*_4x_8bpp.png

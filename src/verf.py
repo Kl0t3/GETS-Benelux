@@ -5,6 +5,7 @@ WIT=(232,232,232);LGR=(216,216,216);GR1=(184,184,184);GR2=(148,148,148);GR3=(116
 DAK=(88,96,112);DAK2=(68,76,92);ROOD=(196,0,0);DROOD=(160,0,0);RAAM=((36,40,68),(48,52,84),(64,64,100));GEEL=(252,196,0);NSBL=(20,56,150);LAMP=(252,252,128);BLG=(156,160,172)
 F={'0':'757557','1':'262227'}
 FONT={k:v for k,v in {'A':(2,5,7,5,5),'B':(6,5,6,5,6),'C':(3,4,4,4,3),'F':(7,4,6,4,4),'L':(4,4,4,4,7),'N':(6,5,5,5,5),'S':(3,4,2,1,6),'0':(7,5,5,5,7),'1':(2,6,2,2,7),'2':(7,1,7,4,7),'3':(7,1,3,1,7),'4':(5,5,7,1,1),'5':(7,4,7,1,7),'6':(7,4,7,5,7),'7':(7,1,2,2,2),'8':(7,5,7,5,7),'9':(7,5,7,1,7)}.items()}
+NSLOGO=('..o###.......','.#o...#...#..','#o.....#..o#.','####.#.####.#','.#o..#.....o#','..#...#...o#.','.......###o..')
 class V:
     def __init__(s,m,seed=1): s.m=m; s.rng=np.random.default_rng(seed); s.X,s.Z=np.meshgrid(np.arange(m.L)+.5,np.arange(m.H)+.5,indexing='ij'); s.YF,s.ZF=np.meshgrid(np.abs(np.arange(m.W)+.5-m.W/2),np.arange(m.H)+.5,indexing='ij')
     def kant(s):
@@ -52,6 +53,29 @@ class V:
                             for e in range(schaal): u=(o+k)*schaal+a; zz=z+(4-r)*schaal+e; R[x+u,zz]=1; L[x+n-1-u,zz]=1
             o+=w+1
         s.zij((R,L),kl,d=1)
+    def vlak(s,a,b,z1,z2,kl,kant=None,d=2,extra=True):
+        """rechthoek op beide zijkanten, of op een kant (0 = de kant waar de neus naar rechts wijst, 1 = de andere)"""
+        k=(s.X>a)&(s.X<b)&(s.Z>z1)&(s.Z<z2)&extra; n=np.zeros_like(k); s.zij(k if kant is None else (k,n) if kant==0 else (n,k),kl,d=d,maxy=21)
+    def venster(s,a,b,z1,z2,rand=D4,kant=None,balk=0,kl=None):
+        """raam met afgeronde hoeken; balk = hoogte van het bovenste schuif- of klapdeel"""
+        a,b=round(a),round(b); h=(np.minimum(s.X-a,b-s.X)+np.minimum(s.Z-z1,z2-s.Z))>1.2; s.vlak(a,b,z1,z2,rand,kant,extra=h); s.vlak(a+1,b-1,z1+1,z2-1,s.ruis() if kl is None else kl,kant)
+        if balk: s.vlak(a+1,b-1,z2-balk,z2-balk+1,rand,kant,d=1)
+    def nslogo2(s,xr,xl,z,kl=D5,half=(116,88,28)):
+        """pijlenlogo op een eigen plek per kant: xr op kant 0, xl op kant 1"""
+        for soort,verf in (('#',kl),('o',half)):
+            R=np.zeros((s.m.L,s.m.H),bool); L=R.copy()
+            for r,rij in enumerate(NSLOGO):
+                for k,ch in enumerate(rij):
+                    if ch==soort: R[xr+k,z+6-r]=1; L[xl+12-k,z+6-r]=1
+            s.zij((R,L),verf,d=1)
+    def nslogo(s,x,z,kl=D5,half=(116,88,28)):
+        """pijlenlogo van NS, 13 x 7 voxels, op beide kanten leesbaar; x = linkerkant gezien vanaf elke zijde, half = mengkleur voor de schuine stukjes"""
+        for soort,verf in (('#',kl),('o',half)):
+            R=np.zeros((s.m.L,s.m.H),bool); L=R.copy()
+            for r,rij in enumerate(NSLOGO):
+                for k,ch in enumerate(rij):
+                    if ch==soort: R[x+k,z+6-r]=1; L[x+12-k,z+6-r]=1
+            s.zij((R,L),verf,d=1)
 def is_(*kl):
     K=[np.array(k) for k in kl]
     return lambda c:np.any([np.abs(c-k).sum(-1)<8 for k in K],0)
